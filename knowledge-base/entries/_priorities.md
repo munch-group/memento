@@ -2,6 +2,7 @@
 - Email
 - Postpone BiRC and MBG talk
 - Monday lecture
+- Ditlev about PhD defence on Wednesday
 - Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
 - Science review
 

@@ -16,12 +16,6 @@
   "schedule": {
     "subtasks": [
       {
-        "id": "smv7rzshr86r",
-        "title": "Set up pre-defence meeting",
-        "start": "2026-10-14",
-        "end": "2026-10-14"
-      },
-      {
         "id": "smv7s14byv1i",
         "title": "Johan Nygaard Vinther defence",
         "start": "2026-10-21",

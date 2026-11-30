@@ -1,14 +1,14 @@
 ## Today
 - Email
-- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
-- Check up on Erik's paper
-- Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
-- Science review
-- Postpone BiRC and MBG talk
-- Ditlev about PhD defence on Wednesday
 
 ## Week
+- Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
+- Exam page with zipped offline python docs and homepage
+- Science review
+- Check up on Erik's paper
+- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 - Parse and correct mandatory assignments
+- Meld in om ny dato for MBG internal seminar in the spring.
 - Prepare Zoom with Celia about African genomes
 - Read primate paper before next baboon call
 - PsychENCODE access request

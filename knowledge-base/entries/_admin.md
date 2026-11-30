@@ -1,5 +1,4 @@
 # Exams
-- Submit Rene about as censor
 - RejsUd
 
 # PhD committee

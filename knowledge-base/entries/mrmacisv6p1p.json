@@ -10,8 +10,24 @@
   "connection": false,
   "archived": false,
   "due": "2027-01-08",
-  "date": "2026-11-30T10:16:13.059Z",
+  "date": "2026-11-30T14:02:33.181Z",
   "synced": false,
   "_sortTag": "Teaching",
-  "pinned": false
+  "pinned": true,
+  "schedule": {
+    "subtasks": [
+      {
+        "id": "smx38qexuoez",
+        "title": "Exam set",
+        "start": "2026-12-28",
+        "end": "2026-12-30"
+      },
+      {
+        "id": "smx38wkxw8cp",
+        "title": "Course wrap-up",
+        "start": "2026-11-30",
+        "end": "2026-12-02"
+      }
+    ]
+  }
 }

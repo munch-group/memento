@@ -13,15 +13,5 @@
   "date": "2026-11-30T10:16:13.059Z",
   "synced": false,
   "_sortTag": "Teaching",
-  "schedule": {
-    "subtasks": [
-      {
-        "id": "smtb9zioha9r",
-        "title": "Finish chapters",
-        "start": "2026-11-19",
-        "end": "2026-11-20"
-      }
-    ]
-  },
   "pinned": false
 }

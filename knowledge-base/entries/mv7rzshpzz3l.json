@@ -16,12 +16,6 @@
   "schedule": {
     "subtasks": [
       {
-        "id": "smvrwk3k22ct",
-        "title": "Send final recommentation",
-        "start": "2026-11-10",
-        "end": "2026-11-10"
-      },
-      {
         "id": "smwnmdfho3rz",
         "title": "Defence: Frederik Plum Frandsen",
         "start": "2027-01-22",

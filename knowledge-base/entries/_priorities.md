@@ -1,17 +1,16 @@
 ## Today
 - Email
-- Postpone BiRC and MBG talk
-- Monday lecture
-- Ditlev about PhD defence on Wednesday
+- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
+- Check up on Erik's paper
 - Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
 - Science review
+- Postpone BiRC and MBG talk
+- Ditlev about PhD defence on Wednesday
 
 ## Week
-- Check up on Erik's paper
 - Parse and correct mandatory assignments
 - Prepare Zoom with Celia about African genomes
 - Read primate paper before next baboon call
--  Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 - PsychENCODE access request
 - Plan/tidy in Memento
 - Finish [[mu2ewecoa8tg|Overview / Tidy plan]] 

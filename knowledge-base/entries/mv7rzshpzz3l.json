@@ -16,12 +16,6 @@
   "schedule": {
     "subtasks": [
       {
-        "id": "smv7s14byv1i",
-        "title": "Johan Nygaard Vinther defence",
-        "start": "2026-10-21",
-        "end": "2026-10-21"
-      },
-      {
         "id": "smvrwjk7ubli",
         "title": "Compile recommendation and send for OK",
         "start": "2026-11-05",

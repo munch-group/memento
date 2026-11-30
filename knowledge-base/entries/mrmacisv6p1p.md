@@ -155,6 +155,7 @@ def find_start_positions(seq):
 ## Exam
 
 - At exam, they should also solve problems where they fix broken functions to make them work...
+- pre-filled functions with bugs they need to fix
 
 ## TAs
 

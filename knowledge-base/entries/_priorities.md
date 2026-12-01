@@ -1,18 +1,19 @@
 ## Today
 - Email
+- Check up on Erik's paper
+- Exam page with zipped offline python docs and homepage
+- Parse and correct mandatory assignments
+- Science review
+- Plan/tidy in Memento
 
 ## Week
 - Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
-- Exam page with zipped offline python docs and homepage
-- Science review
-- Check up on Erik's paper
+- BiRC morning presentation
 - Shannon's papers  [[mui1eaefsta4|Shannon plan]]
-- Parse and correct mandatory assignments
 - Meld in om ny dato for MBG internal seminar in the spring.
 - Prepare Zoom with Celia about African genomes
 - Read primate paper before next baboon call
 - PsychENCODE access request
-- Plan/tidy in Memento
 - Finish [[mu2ewecoa8tg|Overview / Tidy plan]] 
 
 ## Month

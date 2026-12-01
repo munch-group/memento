@@ -1,12 +1,11 @@
 ## Today
 - Email
-- Check up on Erik's paper
-- Exam page with zipped offline python docs and homepage
-- Parse and correct mandatory assignments
-- Science review
-- Plan/tidy in Memento
 
 ## Week
+- Science review
+- Check up on Erik's paper
+- Plan/tidy in Memento
+- Parse and correct mandatory assignments
 - Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
 - BiRC morning presentation
 - Shannon's papers  [[mui1eaefsta4|Shannon plan]]

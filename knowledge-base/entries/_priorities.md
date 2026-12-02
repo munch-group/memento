@@ -1,5 +1,6 @@
 ## Today
 - Email
+- Make sure the students download the exam files to their instructing-machines folder!
 
 ## Week
 - Science review

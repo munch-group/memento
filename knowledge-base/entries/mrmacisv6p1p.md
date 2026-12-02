@@ -1,5 +1,9 @@
 
+- **Make sure the students download the exam files to their instructing-machines folder!**
+
 ## TODO
+- Read [[mx5xszar4c2l|Bioinformatics Evaluation]]
+- Give students and impression of what Bioinf exam questions look like.
 - Praktisk vejledning - praktisk forklaring af gennemgang af kode
 - https://gradual-disempowerment.ai/
 - Python vs. Notebooks, og filer-paths gennemgang.
@@ -122,6 +126,13 @@ def find_start_positions(seq):
 ```
 
 ## For next year / last part
+- More practical bioinformatics (Blast, alignment, clustering), Less Neural Networks and theory (maybe skip NN all together).
+- Add back bioinformatics exercises to TØ. Include exercises on theory (to align with exam).
+- Limit turtle exercises to for loops and maybe functions.
+- Skip plasmid project or template it like a programming project.
+- Handle alignment issue with AI
+- Mayne set up a system where students can see solutions by other students
+- Make the students write over code from the home page. The notebooks they download should have empty code cells in exercises.
 - Spend the first weeks on scripts before introducing notebooks next year.
 - Introduce them to the file structure and paths. Make a treasure hunt where they navigate around in a big folder structure I give them, with "poster"/hints they need to find/read to get the next clue.
 - Få dem til at skrive af fra hjemmesiden i stedet for bare at køre notebooks.

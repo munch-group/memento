@@ -1,13 +1,13 @@
 ## Today
 - Email
-- Make sure the students download the exam files to their instructing-machines folder!
+- Announcement about mandatory assignment
+- Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
+- Check up on Erik's paper
 
 ## Week
 - Science review
-- Check up on Erik's paper
 - Plan/tidy in Memento
 - Parse and correct mandatory assignments
-- Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
 - BiRC morning presentation
 - Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 - Meld in om ny dato for MBG internal seminar in the spring.

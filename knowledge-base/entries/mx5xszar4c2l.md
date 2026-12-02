@@ -1,0 +1,189 @@
+
+## What did you learn about how to use AI with programming?
+
+- Den del er meget intuitiv. Det er alt det andet der er udfordrende
+- At jeg ikke kan komme igennem kurset uden
+- At man ikke altid skal stole på den
+- I learned that on this level, ai knows way more than i do, so its hard to be critical, when i dont know whats the right way. Also learned that co-pilot learns from my previous chats
+- That it can fix almost everything, but it makes me think less
+- To be careful and to know its limits and strengths.
+- At den er virkelig god til programmering
+- I love AI
+- Den er god til syntax
+- At man kun skal spørge den om noget man selv har styr på
+- At være skeptisk omkring brugen af AI og altid verificere outputtet
+- Man skal være skeptisk
+- Lidt om hvordan man skal bruge AI
+- Hvordan jeg skal spørge den og tjekke om det den giver mig rent faktisk er det jeg gerne ville have
+- Lidt om hvordan man skulle spørge den om det man skulle bruge. Men synes det fyldte for meget ift. den egentlige programmering
+- Det var mange gentagende opgaver så jeg endte faktisk med at springe dem over ofte og fokuserer på projekterne fordi de krævede meget af min tid.
+- "At det er en kunst at prompte sin AI rigtigt og opstille nogle tests for sine funktioner
+- Man skal være videnskabelig og se om man kan snyde funktionen og trouble shoote efter det"
+- At man ikke altid kan stole på AI output
+- Hvordan man får det bedste resultat ved at promte den godt
+- At det er vigtigt at forstå hvad man spørger om og at man selv skal kunne lave det man vil have den til
+- To make it ask questions about what I wanted for the code
+- Jeg følte disse var overflødige og ligegyldige i det store billede. For at jeg kunne nå projekter og at forstå alle notebook opgaverne var jeg nødt til at skippe disse og  føler ikke jeg mangler noget
+- At man ikke altid skal stole på den svar, og være kritisk og huske at tjekke efter om det nu er rigtigt det den siger
+- That it is really good, when i tell it not to give me the answer directly, i learned more
+- Jeg lærte at være meget specifik med mine prompts, så jeg kunne være sikker på at forstå det jeg fik tilbage. Især når jeg bad om kode.
+- AI kom ofte med et mere kompliceret script. Jeg brugte mere AI til små ting jeg ikke kunne forstå.
+- "Man skal vide hvad man spørger om og man skal kunne teste det. 
+- Man skal selv lægge planen og så kan au fulde det ud"
+- Ikke noget særligt. Kan godt finde ud af at spørge en chatbot om noget, jeg vil helst bare lære at programmere, ikke lære at få en maskine til at gøre det for mig.
+- Hvordan man kan bruge den til at forstå en fejlmeddelelse
+- Almost nothing
+- Det var rart at lærer hvordan man kan bruge AI til kodningsdelen men nogle af de forståelses spørgsmål man skulle bruge AI til at forstå gav ikke altid så meget synes jeg
+- At den kan give dig kode, men det er vigtigt at du kan læse den og forstå, så du ved om koden er god eller ej
+- Ikke altid at stole på output og lærer at prompte ordentligt
+- Den er god til fejlfinding
+- AI kom tit med en mere kompliceret måde at gøre det på
+- At den tit ikke kan huske ting der blev etableret i starten
+- Jeg har lært, hvordan man skal prompte AI, og hvordan man skal være skeptisk overfor den
+- At AIs forslag til kode ikke altid er den mest intuitive måde
+- At man skal spørge den meget specifikt om hvad man vil have af svar. Skal kontrollere om det den siger er korrekt. Men jeg har generelt fået meget lidt ud af at spørge den
+- God til fejlfinding, og en nødvendig støtte når projekterne skulle laves
+- Ikke noget nyt.
+- Hvordan man ikke misbruger det
+- Man kan bruge den ved at få hints uden at den nødvendigvis giver mig noget kode
+- Den er svær at snyde
+- At AI ofte ikke har helt ret, men at man kan prompte den til at hjælpe en til at løse en opgave. Man skal være kritisk overfor dens svar, da den altid vil give hvad den selv tror er et rigtigt svar
+- At man skal have en viden om hvad man spørger den om, ellers har man ingen mulighed for at se fejl
+- At den ikke altid har ret
+- At man skal “bestemme” hvad den skal ud med, man vælger kodens fremgangs måde hvis man kan sige det på det måde. Men frustrerende når man ikke må bruge AI til eksamen at vi bruger så meget tid på det
+- Prompting is key - it usually doesn't work completely/in all cases or uses programming features we have not learned
+- Kan ikke rigtig bruge det til eksamen. Og det er stadig svært at lave projekter, så det er Er på vej! At have brugt 2 timer på at lære AI hver uge, når det i sidste ende er eksamen der tæller
+- Ai er pisse dygtig til at programmere. Det virker lidt som om at loftet er kun min egen promoting. Jeg følte at jeg ikke rigtigt kunne fange den i ai opgaverne når vi skulle se den var ved siden af
+- Den er god til det, jeg jeg bliver ikke god til at programmere ved at bruge den, og så går pointen med kurset væk
+- AI er god til at hjælpe med at programmere, når man spørger den på den rigtige måde
+- Den er god til at programmere, hvis man spørger den rigtigt
+- Måske dele det op, så vi bliver herregode til programmering i starten og så rigtig gode til AI i sidste tredjedel af kurset?
+- 1: Jeg synes, at du er lykkedes med at tydeliggøre, at brugen af AI er kommet for at blive, men at det bør anvendes med omhu. Personligt synes jeg, at de øvelser, hvor man først på egen hånd har
+- Meget god til fejlfinding.
+- God til fejlfinding
+- 2: skrevet kode, og som efterfølgende er blevet skrevet ved brug af AI med henblik på at sammenligne og udpege faldgruber ift., hvordan ens prompt i høj grad påvirker outputte, har været super.
+
+## Describe something you valued - big and small
+
+- Fejlfinding
+- Da der kom slides og ikke live kodning til forelæsning
+- Helle<3
+- "Hjemmesiden, da den var oppe at køre ordentligt
+- Projekterne var rigtig gode"
+- Optagede forelæsninger
+- Jeg synes det var fedt med undervognsbehandlet hvor man selv skulle kode inde i notebook. Der må gerne være flere af dem
+- Projekterne lærte man virkelig meget af.
+- TA’s
+- At hjemmesiden var overskuelig og at man kunne tage det lidt i eget tempo
+- "The TØ classes
+- The website"
+- At det gik langsomt fra start, så jeg følte jeg forstod kodning som jeg ikke før gjorde. Man kunne følge med
+- Udpensling af de simple ting
+- Super gode instruktører som hjalp meget med forståelsen
+- That all the material is online, so i can do it in my own time.
+- Når man rent faktisk fik lært at bruge programmering selvom det er meget svært at lave projekterne
+- Jeg synes, det var rigtig godt med projekterne. Der lærte jeg mest, fordi jeg selv skulle sidde med det og rent faktisk kode noget.
+- Projekterne
+- Dejligt med hints til projekterne, ellers ville de have været umulige for mig at lave
+- I really liked seeing my program pass all the tests. When it works it works -
+- Helle
+- Instruktørene til TØ
+- At vi fik lov til at lære det bag i et pædagogisk tempo
+- Hjemmesiden var god og det var nemt at finde rundt derinde. Nogle gange var det lidt svært at forstå om noget var en opgave eller om det bare var noget man skulle læse.
+- Instruktorerne til TØ
+- Jeg kunne godt lidt tempoet i de første uger og hvor grundig forklaringen dertil va.
+- Vores TØ instruktor
+- Jeg havde nogle gange lidt svært ved at koble forelæsning og TØ - ikke altid, men ofte
+- Test filerne til projekterne
+- At TØ instruktoren virkelig prøvede, selvom at vi studerende var pænt udkørte
+- "Når man fik opgaver hvor man faktisk kunne øve sig i at programmere.
+- De af projekterne der ikke var helt vildt svære"
+- Hjemmesiden fungerede godt
+- Kursus hjemmesiden var virkelig god
+- Projekterne har jeg virkelig lært meget af. Dem har jeg sat pris på.
+- Forstående forlæser
+- Forudsige hvad koden returnerer før man kører den i notebook celle
+- Elisa
+- TØ instruktor for mm2
+- Instrukterne (Elise)
+- Instructing machines har en virkelig god struktur og var en stor hjælp gennem hele kurset
+- Hjemmesiden
+- Fejlfinding
+- Notebooks var dejlige
+- Projekterne er virkelig god træning
+- Projekterne var godt tilrettelagt når man fik styr på formatet, og gjorde meget for forståelsen
+- Den overskuelige opsætning af hjemmesiden
+- Instruktoren på MM2! Hun var virkelig god og vanvittigt sød
+- Projekterne
+- At forelæsningerne blev optagede
+- Projekterne - kæmpe tommel op. Det samme mes testene
+- "Godt at alt er samlet inde på en hjemmeside
+- God instuktor (Helle)
+- Nemt at opdaterer sin terminal (7 getting set up)
+- Forvirrende at være til forelæsning"
+- Lav projekter fra start, som gradvist bliver sværere så læringskurven i uge 6 ikke bliver lige så stejl.
+- Undervisningsmaterialet. Jeg synes personligt, at du har udfærdiget et super godt materiale. Det er første gang, jeg har oplevet et så veludført materiale, når det kommer til formidling af kode.
+- Nogle af forklaringerne til opgaverne kunne godt være lidt forvirrende at forstå
+- Svar på mails og chatroom
+- Fedt at man kan downloade opgaverne og åbne dem i VSCode
+- Overskueligt i starten - hvad skal man kunne og hvordan fungerer diverse elementer.
+- Notebooks fra start var nice! Vi havde mødt det til biokemi på første semester, så gav god mening - dog rart at få kodning alm. .py-fil i hånden
+- 1: Ifbm. Introduktionen af for loops, synes jeg, at turtle-øvelserne fungerede utrolig godt, fordi iterationer bliver visuelle. Jeg kan udmærket se formålet med polygon-øvelserne, selvom de ikke
+- Lidt forvirrende når der til forelæsning blev åbnet noget i VSCode, men jeg ved ikke hvad der blev åbnet eller hvordan (text file, python file, jupytor file…?). Er man ikke med fra start er det svært
+- Der må gerne være flere noter på forelæsningsslides!
+- I og med vi anbefales ikke at løse vores koder med AI hvis vi er stuck, derfor kunne det være dejligt også at have en lektiecafe
+- 2: direkte omhandler bioinformatik. For mig er det fra et læringsmæssigt synspunkt en genial måde at opnå en dybere forståelse af noget, der ellers hurtigt bliver kringlet. Særligt i kombination med
+- 3: at gå helt analogt med papir og pen og selv tegne bevægelsen forud for at køre koden.
+- Jeg føler, at jeg har fået udvidet mine kompetencer indenfor kodning, og at jeg har lært meget. Men jeg har heller ikke fokus på eksamen, men i højere grad om jeg kan bruge dét, jeg lærer, til noget.
+
+## Suggest improvements - big and small
+
+- Find ud af hvordan man ikke har så højt et spring i sværhedsgrad. Det taber mange
+- Gennemgang af opgaver til tø. Tø er irrelevant som det er nu
+- Sørge for at figurer er med i notebooks, når man downloader dem
+- Der var desværre et for stort spring i sværhedsgrad i løbet af semesteret
+- Noget hjælp til projekterne. Det er meget svært. Synes ikke forelæsningerne kan overføres til dem. Det meget højere sværhedsgrad
+- Få styr på det praktiske. Flere kodningsopgaver og mere undervisning i hvordan man rent faktisk koder
+- Mindre AI, mere bioinformatik. Det synes jeg er mere relevant for min uddannelse (Mol. Bio/Med.)
+- Kortere notebooks og projekter.
+- Mindre ai og neurale netværk, eller hav en anden tilgang til det end nu. Jeg forstår fx intet neurale netværk og tror det er pga måden det er blevet forklaret på
+- Jeg synes ofte det gennemgåede programmering til forelæsningerne var markant sværere end opgaverne, så mere overensstemmelse ville være dejligt
+- Man blev hjalp mere igennem projekterne. Altså hvordan man skal gå fra at læse en opgave tekst og oversætte det til programmering
+- Noget andet materiale så det hele ikke kommer fra Kasper, så hvis man ikke lige fanger den måde det er beskrevet på, så er der en anden måde at læse det
+- If youre not going to answer in the students comment section, maybe make that more clear, so we can send you a mail from the start
+- Jeg ville ønske at der var små projekter fra start så læringskurven ikke bliver så stejl. Man bliver mindre frustreret hvis man bliver mere familiær med de basale ting fra start
+- Husk at svare på vores spørgsmål i Padlet, ellers tag den ud til næste år
+- Flere men nemmere projekter - måske helt fra start, så læringskurven ikke bliver så stejl
+- Gør det klart, hvilke projekter som skal afleveres fra start
+- Flere øvelser i de første uger, hvor vi skal skulle skrive noget kode i notebooks, da det mange gange bare handlede om at trykke run på en celle, der var lavet i forvejen.
+- "Jeg synes at de dele om blossom og allignements blev meget tynde altså som om det lige var blevet klemt på. 
+- Bioinformatik.append(allignments) det må godt have en glattere overgang"
+- Tø. Mere gennemgang. Det kan være svært at vide om man faktisk gør det rigtigt, eller helt forkert. Noget at sammenligne med.
+- At svarene på opgaverne i notebooks ikke står lige under opgavebeskrivelsen
+- Ville være rart med løsningsforslag til projekterne
+- Tidligere i gang med projekter. Og at de så kan starte lidt nemmere
+- Mindre AI. Mere kodning i fællesskab, hvor vi får lov til at se forskellige løsninger på det samme problem.
+- Gennemgå nogle opgaver til TØ og være sikker på at alle er med
+- Teoretiske øvelser om bioinformatikdelen, da jeg føler mig meget usikker på den del til eksamen. Flere eksamenssæt til øvelse i læseferien.
+- Når vi skal aflevere en opgave, så ret den, den er stadig kun afleveret uden respons
+- AI projektet, which orfs are genes, må gerne blive skiftet ud med et projekt af samme format som de andre.
+- Det skal ikke være så svært
+- Flere opgaver i starten hvor vi selv skal skrive kode frem for at fortolke kode
+- Kom med eksempler på de huller AI har i deres besvarelser. Giv os de prompts du bruger til at få fejl. Måske vis hvad ai svarede da du spurgte den.
+- "-Mere bioinformatik til TØ, vi har ingen ide om hvordan det bliver til eksamen. mindre AI opgaver og AI projekter. øve et eksamens sæt til TØ eller som aflevering, hvor man kan få feedback."
+- At der er mere om at lære at lave projekter, da det er hvad definere vores fremtid, da det er det vores karekter kommer ud fra
+- At emnet lige blev skåret lidt mere ud i pap til forelæsningerne så man er med fra start for nogle gange bliver der startet lidt abstrakt og så bliver man lidt tabt fra start
+- Få flere opgaver hvor man selv skal gøre noget eller løse noget
+- De sidste uger må godt være forklaret lidt bedre. Jeg synes godt man kunne blive lidt forvirret over hvad man skulle
+- Hvad mc indeholder. Jeg står med oplevelsen af at ikke andet hvad jeg bliver spurgt om og om jeg er med (manglende tø gennemgang)
+- Jeg fatter ikke neuralt netværk og alignments siderne
+- For svært
+- For højt niveau
+- En lille opgave til TØ, det øver en i den rigtige tankegang kunne være nice. Fx at man i grupper skulle lave en bid kode og så diskuterer man sammen hvad hinanden har tænkt.
+- Jeg ved ikke om jeg føler mig godt nok klædt på til eksamen. Vi har ikke haft mulighed for at øve noget bioinformatik til TØ (kun programmering), vi har ikke øve noget gammelt eksamenssæt.
+- More coding exercises
+- At have noget fælles gennemgang til TØ
+- Både lektiecafe (f.eks. projekt og al.m. kode opgaver) og tø (kodespørgsmål og bioinformatiske spørgsmål)
+- I den overordnede “Week plan” ville det være super rart, hvis obligatoriske deadlines fremgår.
+- "Løsningsforslag. 
+- Evt. uploadet med forsinkelse."

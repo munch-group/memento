@@ -2,7 +2,7 @@
 - RejsUd
 
 # PhD committee
-- PhD defense for Nikolaj Catois Straarup
+- Final recommendation for Nikolaj Catois Straarup
 
 # Funding
 - Spend remaining funds and wrap up Lundbeck grant

@@ -1,11 +1,11 @@
 ## Today
 - Email
-- Announcement about mandatory assignment
 - Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
-- Check up on Erik's paper
+- Science review
 
 ## Week
-- Science review
+- Announcement about mandatory assignment
+- Check up on Erik's paper
 - Plan/tidy in Memento
 - Parse and correct mandatory assignments
 - BiRC morning presentation

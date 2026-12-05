@@ -4,6 +4,9 @@
 # PhD committee
 - Final recommendation for Nikolaj Catois Straarup
 
+# Conferences
+- Hotel and flight for Edinburgh
+
 # Funding
 - Spend remaining funds and wrap up Lundbeck grant
 - Mikkel about primate publication

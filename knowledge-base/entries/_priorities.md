@@ -1,9 +1,9 @@
 ## Today
 - Email
-- Censor reimbursements: https://sund.ku.dk/uddannelse/censor/#collapse-1681376140920
 - Science review
 
 ## Week
+- Set up mac mini as "remote" machine safe for Claude and strip it of all sensitive information (maybe just reinstall it) - add `"remoteControlAtStartup": true` to ~/.claude/settings.json
 - Announcement about mandatory assignment
 - Check up on Erik's paper
 - Plan/tidy in Memento

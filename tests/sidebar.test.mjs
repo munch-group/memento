@@ -106,7 +106,7 @@ console.log('\nMarkup');
   const { api, sandbox } = setup();
   api.toggleKeyHelp();
   const overlay = sandbox.document.__created.find(el => el.innerHTML.includes('key-help'));
-  ok(overlay && overlay.innerHTML.includes('<kbd>\\</kbd>') && overlay.innerHTML.includes('Hide / show the sidebar'),
+  ok(overlay && overlay.innerHTML.includes('<kbd>M / \\</kbd>') && overlay.innerHTML.includes('Hide / show the sidebar'),
      'the cheat-sheet lists \\');
 }
 

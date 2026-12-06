@@ -139,7 +139,7 @@ console.log('\nBulk actions — select with Shift-click or Select mode; pin/arch
   eq([api.bulkIds.length, api.bulkMode], [0, false], 'clearing puts selection and mode away');
 
   const src = readFileSync(new URL('../memento.html', import.meta.url), 'utf8');
-  ok(src.includes("code==='KeyM' && !readOnly"), 'M toggles Select mode (not read-only)');
+  ok(src.includes("code==='KeyU' && !readOnly"), 'U toggles Select mode (not read-only)');
   ok(src.includes('bulkMode || _bulkIds.size'), 'Esc clears the bulk selection');
   // A typed filter is the one thing here that costs real effort to reproduce, so the key you press to
   // dismiss things must not be able to take it — not as a fall-through, not at any rung of the ladder.

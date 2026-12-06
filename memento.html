@@ -11,6 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="Memento">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F4EF">
+<!-- Applies a stored dark theme before first paint, so a reload in dark mode never flashes light.
+     Deliberately tiny and separate: everything else about the theme lives in the main script
+     (toggleTheme), and tests/harness.mjs skips this block by its id. -->
+<script id="theme-boot">try{if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#181818';document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content='black'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,7 +35,67 @@
      timeline's card panel (#timeline-view.tl-split) and the Genes view's (#genes-view.ge-split) —
      so a wide window spends the surplus on the lanes / the canvas instead. */
   --card-max: 500px;
+  /* Theme tokens. Each light value is the literal it replaced, so light mode renders exactly as before;
+     html[data-theme="dark"] below swaps them all. The *-rgb triplets feed rgba() tints. */
+  --surface: #ffffff; --surface-rgb: 255,255,255;   /* cards, panels, menus, popovers */
+  --input-bg: #ffffff; --input-border: var(--border);
+  --btn-bg: #ffffff;
+  --accent-rgb: 217,119,87;
+  --accent-text: var(--accent);   /* the accent used as text: dark mode needs a lighter one */
+  --ink-rgb: 20,20,19;            /* tints and halos drawn in the text colour. Not shadows, and not the gene
+                                     dots' outlines: those sit on a light fill, so they stay dark in both themes. */
+  --hover: rgba(0,0,0,0.04);
+  --danger: #c44; --danger-rgb: 200,0,0; --danger-strong: #a33; --danger-btn: #c00;
+  --drop-bg: #fff7f4;
+  --bulk-ring: rgba(91,155,213,0.9);
+  --text-dim: #747472;
+  --violet: #6E56CF;
+  --archive: #854F0B;
+  --pop-text: #5c574c;
+  --nat-promote: #27AE60; --nat-suppress: #C0392B; --nat-modify: #2980B9; --nat-bind: #888; --nat-bind-lab: #7a7a7a;
+  --web: #d3d1c8; --web-band: #3B3B3B; --mono-border: #cdccc4;
+  --tl-line: #efeee9; --tl-grid-faint: #f1f0ea; --tl-grid-strong: #c9c8c2; --tl-dot: #c4c2b8;
+  --tl-bar: #e9e7df; --tl-bar-text: #33322f; --tl-due: #8c8c8a;
 }
+/* Dark mode: VS Code's "Dark Modern" theme. Toggled by the sidebar button or ⇧D (toggleTheme), stored
+   in localStorage 'theme', and applied before first paint by the #theme-boot script in <head>.
+   Mapping: editor #1F1F1F = page, side bar #181818 = sidebar and canvases, panel grey #252526 = cards,
+   inputs #313131/#3C3C3C, focus/button blue #0078D4, link blue #4DAAFC, error red #F85149. */
+html[data-theme="dark"] {
+  color-scheme: dark;   /* native scrollbars, date picker, checkboxes */
+  --bg: #1F1F1F; --bg2: #181818; --bg3: #2A2D2E;
+  --text: #CCCCCC; --text2: #9D9D9D; --text3: #6E7681;
+  --border: #2B2B2B; --border2: #3C3C3C;
+  --shadow: rgba(0,0,0,0.25); --shadow-hover: rgba(0,0,0,0.45);
+  --accent: #0078D4; --accent-hover: #026EC1; --accent-rgb: 0,120,212; --accent-text: #4DAAFC;
+  --surface: #252526; --surface-rgb: 37,37,38;
+  --input-bg: #313131; --input-border: #3C3C3C;
+  --btn-bg: #313131;
+  --ink-rgb: 255,255,255;
+  --hover: rgba(255,255,255,0.05);
+  --danger: #F85149; --danger-rgb: 248,81,73; --danger-strong: #F85149; --danger-btn: #F85149;
+  --drop-bg: rgba(0,120,212,0.10);
+  /* Light mode rings bulk selection blue so it reads apart from the orange pinned ring. With a blue
+     accent that contrast is gone, so here it is VS Code's warning amber instead. */
+  --bulk-ring: rgba(204,167,0,0.9);
+  --text-dim: #8B8B8B;
+  --violet: #B180D7;
+  --archive: #CE9178;
+  --pop-text: #9D9D9D;
+  --nat-promote: #3FB950; --nat-suppress: #F85149; --nat-modify: #3794FF; --nat-bind: #8B8B8B; --nat-bind-lab: #8B8B8B;
+  --web: #333333; --web-band: #C8C8C8; --mono-border: #454545;
+  --tl-line: #262626; --tl-grid-faint: #232323; --tl-grid-strong: #4A4A4A; --tl-dot: #6E7681;
+  --tl-bar: #2B2B2B; --tl-bar-text: #CCCCCC; --tl-due: #9D9D9D;
+}
+/* Card-type colours, lifted for a dark background (VS Code's token palette). github follows the accent. */
+html[data-theme="dark"] [data-type="source"]  { --tc:#4FA6E8; --tbg:rgba(79,166,232,0.12); }
+html[data-theme="dark"] [data-type="finding"] { --tc:#73C991; --tbg:rgba(115,201,145,0.12); }
+html[data-theme="dark"] [data-type="idea"]    { --tc:#D7BA7D; --tbg:rgba(215,186,125,0.12); }
+html[data-theme="dark"] [data-type="note"]    { --tc:#9D9D9D; --tbg:rgba(157,157,157,0.12); }
+html[data-theme="dark"] [data-type="plan"]    { --tc:#56B6C2; --tbg:rgba(86,182,194,0.12); }
+html[data-theme="dark"] [data-type="people"]  { --tc:#CE9178; --tbg:rgba(206,145,120,0.12); }
+html[data-theme="dark"] [data-type="view"]    { --tc:#B180D7; --tbg:rgba(177,128,215,0.12); }
+html[data-theme="dark"] [data-type="github"]  { --tc:var(--accent-text); }
 body { font-family: var(--font); background: var(--bg); color: var(--text); height: 100%; overflow: hidden; }
 html { overflow: hidden; overscroll-behavior-x: none; height: 100%; }
 ::placeholder { color: var(--text3); opacity: 0.4; }
@@ -49,7 +113,7 @@ a { color: inherit; }
 .filter-chip.active { background: var(--bg3); color: var(--text); font-weight: 500; }
 /* Shift-clicked: written as !/type or !#tag in the search, so these cards are left out. */
 .filter-chip.excluded { color: var(--text3); text-decoration: line-through; }
-#tag-items .filter-chip, #sort-list .filter-chip, #filter-list .filter-chip { color: #747472; }
+#tag-items .filter-chip, #sort-list .filter-chip, #filter-list .filter-chip { color: var(--text-dim); }
 #tag-items .filter-chip.active, #sort-list .filter-chip.active, #filter-list .filter-chip.active { color: var(--text); }
 .sb-count { float: right; font-size: 12px; color: var(--text3); }
 .sb-scroll { overflow-y: auto; flex: 1; }
@@ -64,11 +128,11 @@ a { color: inherit; }
    itself the clear. */
 @media (hover: hover) {
   .sb-section:hover { color: var(--text2); }
-  .filter-chip:hover { background: rgba(0,0,0,0.04); }
+  .filter-chip:hover { background: var(--hover); }
   .sb-action:hover { opacity: 1; color: var(--text2); }
   .sb-link:hover { color: var(--text2); }
 }
-.btn { background: #ffffff; border: 1px solid var(--border); border-radius: var(--r); padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--text); font-family: var(--font); transition: all 0.15s ease; font-weight: 500; }
+.btn { background: var(--btn-bg); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--text); font-family: var(--font); transition: all 0.15s ease; font-weight: 500; }
 .btn:hover { background: var(--bg2); border-color: var(--text3); }
 .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -77,17 +141,17 @@ a { color: inherit; }
 .rl-glyph { display: inline-block; }
 @keyframes rl-spin { to { transform: rotate(360deg); } }
 .rl-glyph.spin { animation: rl-spin 0.9s linear infinite; }
-.btn-danger { color: #c00; border-color: rgba(200,0,0,0.3); }
-.btn-danger:hover { background: rgba(200,0,0,0.05); }
-.view-bookmark { display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; background: none; border: none; color: #6E56CF; cursor: pointer; opacity: 0.75; transition: opacity 0.15s; }
+.btn-danger { color: var(--danger-btn); border-color: rgba(var(--danger-rgb),0.3); }
+.btn-danger:hover { background: rgba(var(--danger-rgb),0.05); }
+.view-bookmark { display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; background: none; border: none; color: var(--violet); cursor: pointer; opacity: 0.75; transition: opacity 0.15s; }
 .view-bookmark:hover { opacity: 1; }
 /* Outline = "browse saved views", filled = "save this search" — the click does what the icon shows. */
 .view-bookmark svg { fill: none; stroke: currentColor; stroke-width: 2; }
 .view-bookmark.save svg { fill: currentColor; stroke: none; }
-.view-menu { position: fixed; z-index: 1000; min-width: 220px; max-width: min(360px, calc(100vw - 32px)); max-height: 60vh; overflow-y: auto; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r); box-shadow: 0 4px 16px var(--shadow-hover); padding: 4px 0; }
+.view-menu { position: fixed; z-index: 1000; min-width: 220px; max-width: min(360px, calc(100vw - 32px)); max-height: 60vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: 0 4px 16px var(--shadow-hover); padding: 4px 0; }
 .view-menu-item { padding: 6px 12px; cursor: pointer; border-left: 2px solid transparent; }
 .view-menu-item.active { background: var(--bg3); }
-.view-menu-item.running { border-left-color: #6E56CF; }
+.view-menu-item.running { border-left-color: var(--violet); }
 .view-menu-title { font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .view-menu-empty { padding: 8px 12px; font-size: 12px; color: var(--text3); }
 .view-capture-summary { font-family: var(--mono); font-size: 12px; color: var(--text2); background: var(--bg2); padding: 7px 10px; border-radius: var(--r); border: 1px solid var(--border); }
@@ -108,7 +172,7 @@ a { color: inherit; }
    exactly as before, since an empty .pinned-cards is display:none and contributes nothing. */
 .search-block { margin-bottom: 1rem; }
 .searchbar { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
-.searchbar input { flex: 1; min-width: 160px; font-family: var(--font); font-size: 14px; padding: 7px 12px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r); color: var(--text); outline: none; }
+.searchbar input { flex: 1; min-width: 160px; font-family: var(--font); font-size: 14px; padding: 7px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: var(--r); color: var(--text); outline: none; }
 .searchbar input:focus { border-color: var(--accent); }
 /* The highlight/bookmark/clear buttons as one unit: flex-shrink:0 so it's never squeezed, and
    flex-wrap is NOT set here, so on a narrow window it wraps to its own line as a whole rather than
@@ -125,32 +189,32 @@ a { color: inherit; }
 .field-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .field { margin-bottom: 11px; }
 .field label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text2); display: block; margin-bottom: 4px; }
-.field textarea { width: 100%; min-height: 90px; resize: vertical; font-family: var(--font); font-size: 14px; line-height: 1.6; padding: 8px 10px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r); color: var(--text); outline: none; }
+.field textarea { width: 100%; min-height: 90px; resize: vertical; font-family: var(--font); font-size: 14px; line-height: 1.6; padding: 8px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: var(--r); color: var(--text); outline: none; }
 .field textarea:focus { border-color: var(--accent); }
-.field textarea.drag-over { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(217,119,87,0.25); background: #fff7f4; }
-.field input[type=text] { width: 100%; font-family: var(--font); font-size: 13px; padding: 6px 10px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r); color: var(--text); outline: none; }
+.field textarea.drag-over { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb),0.25); background: var(--drop-bg); }
+.field input[type=text] { width: 100%; font-family: var(--font); font-size: 13px; padding: 6px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: var(--r); color: var(--text); outline: none; }
 .field input[type=text]:focus { border-color: var(--accent); }
 .type-picker { display: flex; gap: 5px; flex-wrap: wrap; }
 .type-opt { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: transparent; cursor: pointer; color: var(--text2); transition: all 0.15s ease; }
 .type-opt:hover { color: var(--text); border-color: var(--text3); }
 .type-opt.active { border-width: 1.5px; }
 .form-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-.card { background: #ffffff; border: 1px solid var(--border); border-radius: var(--rl); padding: 1rem 1.1rem; cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 3px var(--shadow); position: relative; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rl); padding: 1rem 1.1rem; cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 3px var(--shadow); position: relative; }
 /* Quick actions floating in a card's top-right corner (collapsed or expanded). The corner itself is
    the hover zone: the container sits there transparently and only reveals (and enables) its icons
    on hover, so they never clutter the card yet are one reach away. */
 .card-quick { position: absolute; top: 0; right: 0; display: flex; gap: 4px; padding: 7px 9px; z-index: 4; }
 .card-quick .qicon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; color: var(--text3); opacity: 0; pointer-events: none; transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease; cursor: pointer; }
-.card-quick:hover .qicon { opacity: 1; pointer-events: auto; background: rgba(20,20,19,0.05); }
-.card-quick .qicon:hover { color: var(--text); background: rgba(20,20,19,0.11); }
-.card-quick .qicon.active { color: var(--accent); }
+.card-quick:hover .qicon { opacity: 1; pointer-events: auto; background: rgba(var(--ink-rgb),0.05); }
+.card-quick .qicon:hover { color: var(--text); background: rgba(var(--ink-rgb),0.11); }
+.card-quick .qicon.active { color: var(--accent-text); }
 .card-quick .qicon svg { display: block; }
 .card:hover { border-color: var(--border2); box-shadow: 0 4px 12px var(--shadow-hover); }
-.card.drop-over { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(217,119,87,0.25); }
-.md-drop-overlay { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(217,119,87,0.10); pointer-events: none; }
+.card.drop-over { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb),0.25); }
+.md-drop-overlay { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(var(--accent-rgb),0.10); pointer-events: none; }
 .md-drop-overlay.show { display: flex; }
 .md-drop-msg { background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; padding: 14px 22px; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.18); border: 2px dashed rgba(255,255,255,0.6); }
-.card.pinned { outline: 1.5px solid rgba(217,119,87,0.55); outline-offset: -1px; }
+.card.pinned { outline: 1.5px solid rgba(var(--accent-rgb),0.55); outline-offset: -1px; }
 .card-top { display: flex; align-items: flex-start; gap: 8px; }
 .type-badge { flex-shrink: 0; display: inline-flex; align-items: center; color: var(--text2); opacity: 0.7; }
 /* The title wraps to show in full rather than truncating to one line — the same treatment the graph
@@ -200,8 +264,8 @@ a { color: inherit; }
 .card:hover .gene-copy-hover:hover { opacity: 1; }
 .gene-alias { cursor: pointer; }
 .gene-alias:hover { color: var(--text); }
-.gene-alias.highlighted { color: var(--accent); font-weight: 600; }
-.gene-alias.highlighted:hover { background: rgba(217,119,87,0.08); }
+.gene-alias.highlighted { color: var(--accent-text); font-weight: 600; }
+.gene-alias.highlighted:hover { background: rgba(var(--accent-rgb),0.08); }
 .gene-sep { color: var(--text3); opacity: 0.45; padding: 0 1px; cursor: default; user-select: none; }
 /* 1fr auto 1fr: the middle switch is genuinely centred, whatever the flanking widths do. */
 .control-bar { margin-bottom: 1rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
@@ -209,10 +273,10 @@ a { color: inherit; }
 .control-bar-right { display: flex; align-items: center; gap: 16px; }
 /* An inline switch: every option is shown, the current one is in accent. State is legible without
    decoding a dot, and any option is one click away — no cycling blind. (The keyboard still cycles.) */
-.seg { font-family: var(--mono); font-size: 11px; color: #747472; display: flex; align-items: center; }
+.seg { font-family: var(--mono); font-size: 11px; color: var(--text-dim); display: flex; align-items: center; }
 .seg-opt { cursor: pointer; padding: 1px 0; border-bottom: 1.5px solid transparent; white-space: nowrap; }
 .seg-opt:hover { color: var(--text2); }
-.seg-opt.active { color: var(--accent); border-bottom-color: var(--accent); }
+.seg-opt.active { color: var(--accent-text); border-bottom-color: var(--accent); }
 .seg-sep { padding: 0 6px; opacity: 0.4; user-select: none; }
 .seg-label { display: inline-flex; align-items: center; padding-right: 7px; opacity: 0.55; }
 #archive-seg .seg { padding-bottom: 2px; }
@@ -222,16 +286,16 @@ a { color: inherit; }
 /* Gene highlighting belongs to the query, so it lives with the search box, not the card controls. */
 .highlight-btn { display: flex; align-items: center; justify-content: center; padding: 0 8px; background: none; border: none; color: var(--text3); cursor: pointer; font-size: 13px; line-height: 1; }
 .highlight-btn:hover { color: var(--text2); }
-.highlight-btn.active { color: var(--accent); }
+.highlight-btn.active { color: var(--accent-text); }
 /* A flex child of .searchbar, sharing its row with the search input (flex:1 each) instead of a
    full-width row underneath — showing/hiding it no longer reflows the canvas below. min-width
    matches .searchbar input's so flex-wrap drops it to its own line rather than squeezing both. */
 .highlight-input-wrap { flex: 1; min-width: 200px; display: flex; gap: 8px; }
-.highlight-input-wrap input { flex: 1; font-family: var(--font); font-size: 13px; padding: 5px 10px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--r); color: var(--text); outline: none; }
+.highlight-input-wrap input { flex: 1; font-family: var(--font); font-size: 13px; padding: 5px 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: var(--r); color: var(--text); outline: none; }
 .highlight-input-wrap input:focus { border-color: var(--accent); }
 .digest-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .digest-stacked { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; }
-.digest-card { background: #ffffff; border: 1px solid var(--border); border-radius: var(--rl); padding: 1.5rem 1.5rem; font-family: var(--font); font-size: 13px; line-height: 1.7; color: var(--text); box-shadow: 0 1px 3px var(--shadow); }
+.digest-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rl); padding: 1.5rem 1.5rem; font-family: var(--font); font-size: 13px; line-height: 1.7; color: var(--text); box-shadow: 0 1px 3px var(--shadow); }
 .digest-card h1, .digest-card h2, .digest-card h3 { font-size: 13px; font-weight: 600; margin: 0.5em 0 0.3em; }
 .digest-card h2:first-child, .digest-card .digest-date + h2, .digest-card .digest-date:first-child + h2 { font-size: 15px; margin-top: 0; }
 .digest-card h3 { border-bottom: 1px solid var(--border); padding-bottom: 3px; margin-top: 1em; }
@@ -271,8 +335,8 @@ a { color: inherit; }
    filter — the card-level twin of the Genes view's `*GENE` spike). Accent-tinted to stand out as an
    active filter; unlike .card-ref (an inline link) it removes on click. */
 .pinned-cards { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 0; }
-.pin-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 240px; font-family: var(--mono); font-size: 10px; color: var(--accent); background: rgba(217,119,87,0.08); padding: 2px 7px; border-radius: 3px; cursor: pointer; }
-.pin-chip:hover { background: rgba(217,119,87,0.16); }
+.pin-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 240px; font-family: var(--mono); font-size: 10px; color: var(--accent-text); background: rgba(var(--accent-rgb),0.08); padding: 2px 7px; border-radius: 3px; cursor: pointer; }
+.pin-chip:hover { background: rgba(var(--accent-rgb),0.16); }
 .pin-chip-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pin-chip-x { opacity: 0.6; }
 .pin-chip:hover .pin-chip-x { opacity: 1; }
@@ -285,7 +349,7 @@ a { color: inherit; }
 .tag-editor { display: flex; flex-direction: column; width: 100%; max-width: 420px; max-height: 82vh; padding: 1rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--rl); box-shadow: 0 8px 40px rgba(0,0,0,0.18); }
 /* Bulk selection: a blue ring (the pinned ring's technique, blue instead of accent so the two
    read apart) and the floating action bar that appears while anything is selected. */
-.card.bulk-sel { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px rgba(91,155,213,0.9); }
+.card.bulk-sel { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px var(--bulk-ring); }
 .bulk-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 95; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--rl); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
 .bulk-count { font-family: var(--mono); font-size: 11px; color: var(--text2); white-space: nowrap; }
 .te-head { font-size: 14px; font-weight: 600; }
@@ -297,7 +361,7 @@ a { color: inherit; }
 .te-empty { padding: 3px 2px; font-size: 11px; font-style: italic; color: var(--text3); }
 .te-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
 .gene { font-family: var(--mono); font-size: 10px; color: var(--text3); background: transparent; padding: 2px 2px; border-radius: 3px; cursor: pointer; }
-.gene:hover { background: rgba(0,0,0,0.04); }
+.gene:hover { background: var(--hover); }
 .gene-more { font-family: var(--mono); font-size: 10px; color: var(--text3); background: transparent; padding: 2px 7px; border-radius: 3px; cursor: default; }
 .card-bottom { display: flex; align-items: center; margin-top: 8px; gap: 8px; }
 .card-source { font-family: var(--mono); font-size: 10px; color: var(--text3); flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%); mask-image: linear-gradient(to right, black 85%, transparent 100%); }
@@ -305,56 +369,56 @@ a { color: inherit; }
 .card-source a:hover { text-decoration: underline; color: var(--text2); }
 .conn-icon { font-size: 11px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s, color 0.15s; }
 .conn-icon:hover { opacity: 1; }
-.conn-icon.active { opacity: 0.85; color: var(--accent); }
+.conn-icon.active { opacity: 0.85; color: var(--accent-text); }
 .archive-icon { font-size: 11px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s, color 0.15s; }
 .archive-icon:hover { opacity: 1; }
-.archive-icon.active { opacity: 0.85; color: #854F0B; }
+.archive-icon.active { opacity: 0.85; color: var(--archive); }
 .pin-icon { font-size: 12px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s, color 0.15s; user-select: none; }
 .pin-icon:hover { opacity: 1; }
-.pin-icon.active { opacity: 0.85; color: var(--accent); }
+.pin-icon.active { opacity: 0.85; color: var(--accent-text); }
 .copy-icon { font-size: 11px; cursor: pointer; opacity: 0.3; color: var(--text3); transition: opacity 0.15s, color 0.15s; user-select: none; display: inline-flex; align-items: center; }
 .copy-icon:hover { opacity: 0.7; }
 .gene-search-icon { font-size: 11px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s, color 0.15s; user-select: none; display: inline-flex; align-items: center; }
-.gene-search-icon:hover { opacity: 1; color: var(--accent); }
+.gene-search-icon:hover { opacity: 1; color: var(--accent-text); }
 .focus-icon { font-size: 11px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s, color 0.15s; user-select: none; display: inline-flex; align-items: center; }
 .focus-icon:hover { opacity: 1; }
-.focus-icon.active { opacity: 0.85; color: var(--accent); }
+.focus-icon.active { opacity: 0.85; color: var(--accent-text); }
 .tl-icon { font-size: 11px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s, color 0.15s; user-select: none; display: inline-flex; align-items: center; }
 .tl-icon:hover { opacity: 1; }
-.tl-icon.active { opacity: 0.85; color: var(--accent); }
+.tl-icon.active { opacity: 0.85; color: var(--accent-text); }
 .ref-icon { font-size: 11px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s, color 0.15s; user-select: none; display: inline-flex; align-items: center; }
 .ref-icon:hover { opacity: 1; }
-.card.overdue { border-color: rgba(200, 0, 0, 0.5); }
-.card.due-today { border-color: rgba(200,0,0,0.8); }
-.card.due-soon { border-color: rgba(200, 0, 0, 0.3); }
+.card.overdue { border-color: rgba(var(--danger-rgb),0.5); }
+.card.due-today { border-color: rgba(var(--danger-rgb),0.8); }
+.card.due-soon { border-color: rgba(var(--danger-rgb),0.3); }
 /* The dashboard keeps borders quiet: no pinned outline, and the red due-state edge is dropped —
    EXCEPT a deadline under four days away (deadline-urgent), which stays red. Declared after the
    due-state rules so the reset (and then the red re-add) win here. */
 .dash-view .card.pinned { outline: none; }
 .dash-view .card.overdue, .dash-view .card.due-today, .dash-view .card.due-soon { border-color: var(--border); }
-.dash-view .card.deadline-urgent { border-color: rgba(200, 0, 0, 0.7); }
+.dash-view .card.deadline-urgent { border-color: rgba(var(--danger-rgb),0.7); }
 .card-due { font-family: var(--mono); font-size: 10px; color: var(--text3); flex-shrink: 0; }
-.card-due.overdue { color: #c44; }
-.card-due.due-today { color: #c44; }
+.card-due.overdue { color: var(--danger); }
+.card-due.due-today { color: var(--danger); }
 .card-due.due-soon { color: var(--text2); }
 .conn-check { display: flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10px; color: var(--text2); margin-top: 4px; cursor: pointer; accent-color: var(--accent); }
 .conn-check input { margin: 0; }
 .source-row { display: flex; gap: 6px; align-items: center; }
 .source-row input { flex: 1; }
 .btn-link-mode { font-size: 11px; white-space: nowrap; color: var(--text3); border-color: var(--border); }
-.btn-link-mode.active { color: var(--accent); border-color: var(--accent); background: rgba(217,119,87,0.08); }
-.link-mode-banner { font-family: var(--mono); font-size: 11px; color: var(--accent); background: rgba(217,119,87,0.06); border: 1px solid rgba(217,119,87,0.2); border-radius: var(--r); padding: 6px 10px; margin-bottom: 1rem; text-align: center; }
+.btn-link-mode.active { color: var(--accent-text); border-color: var(--accent); background: rgba(var(--accent-rgb),0.08); }
+.link-mode-banner { font-family: var(--mono); font-size: 11px; color: var(--accent-text); background: rgba(var(--accent-rgb),0.06); border: 1px solid rgba(var(--accent-rgb),0.2); border-radius: var(--r); padding: 6px 10px; margin-bottom: 1rem; text-align: center; }
 .card.link-target { cursor: pointer; }
-.card.link-target:hover { border-color: var(--accent); box-shadow: 0 0 0 1.5px rgba(217,119,87,0.2); }
-.card-ref { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--accent); background: rgba(217,119,87,0.08); padding: 1px 6px; border-radius: 3px; cursor: pointer; margin-right: 3px; }
-.card-ref:hover { background: rgba(217,119,87,0.15); text-decoration: underline; }
+.card.link-target:hover { border-color: var(--accent); box-shadow: 0 0 0 1.5px rgba(var(--accent-rgb),0.2); }
+.card-ref { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--accent-text); background: rgba(var(--accent-rgb),0.08); padding: 1px 6px; border-radius: 3px; cursor: pointer; margin-right: 3px; }
+.card-ref:hover { background: rgba(var(--accent-rgb),0.15); text-decoration: underline; }
 .card-bottom-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
 /* The date leads the row, a little set off from the buttons that follow it. */
 .card-bottom-actions .card-date { margin-right: 3px; }
 .card-bottom-actions .icon-btn { background: none; border: none; cursor: pointer; font-size: 14px; padding: 2px; opacity: 0.45; transition: opacity 0.15s; }
 .card-bottom-actions .icon-btn:hover { opacity: 0.85; }
 .card-bottom-actions .icon-btn.edit { color: var(--text); }
-.card-bottom-actions .icon-btn.delete { color: #c44; }
+.card-bottom-actions .icon-btn.delete { color: var(--danger); }
 .spacer { flex: 1; }
 #item-list { display: flex; gap: 8px; align-items: flex-start; min-width: 0; max-width: 100%; }
 .item-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -378,13 +442,13 @@ a { color: inherit; }
 /* No header and no footer: the sidebar's Sort menu orders the rows exactly as it orders every other
    view, and zoom/pan are the wheel and the drag. A strip of chrome restating either would be a
    second control for something the app already has one of. */
-#timeline-view { flex: 1 0 auto; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--rl); background: #ffffff; overflow: hidden; }
+#timeline-view { flex: 1 0 auto; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--rl); background: var(--surface); overflow: hidden; }
 
 /* --- Graph view -----------------------------------------------------------------------------
    Nodes are pills coloured by the [data-type] tokens the cards already carry — no second colour
    table to drift out of step with the first. A connection card gets the accent instead: it is the
    thing sitting on the line between the cards it links. */
-#graph-view, #genes-view { flex: 1 1 auto; min-height: 460px; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--rl); background: #ffffff; overflow: hidden; }
+#graph-view, #genes-view { flex: 1 1 auto; min-height: 460px; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--rl); background: var(--surface); overflow: hidden; }
 .gr-canvas { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--bg2); cursor: grab; touch-action: none; }
 .gr-scene { position: absolute; inset: 0; transform-origin: 0 0; }
 .gr-edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 1; }
@@ -392,19 +456,19 @@ a { color: inherit; }
    square, which lets the force layout pack them in BOTH dimensions rather than fanning wide pills
    across the x-axis. border-radius drops from a pill to a card corner to match. */
 .gr-node { position: absolute; left: 0; top: 0; display: inline-flex; align-items: flex-start; gap: 5px; padding: 4px 9px 5px 7px; border-radius: 9px; font-size: 12px; font-weight: 500; line-height: 1.25; cursor: grab; box-shadow: 0 1px 2px rgba(20,20,19,0.06); will-change: transform; z-index: 2; touch-action: none; max-width: 130px;
-  background: #ffffff; border: 1px solid var(--tc); color: var(--text); }
+  background: var(--surface); border: 1px solid var(--tc); color: var(--text); }
 /* The whole title is in the DOM; this clips it to 3 lines. Zooming in caps the font (below), which
    fits more per line and drops the clamp's ellipsis — that is how zoom "reveals more". */
 .gr-label { min-width: 0; overflow-wrap: anywhere; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
   font-size: min(1em, calc(var(--gr-cap, 14px) / var(--gr-zoom, 1))); }
 .gr-node.gr-off { display: none; }
-.gr-node.pinned { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px rgba(217,119,87,0.35); }
+.gr-node.pinned { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px rgba(var(--accent-rgb),0.35); }
 /* Bulk selection, same blue ring the list's cards wear — this is the CARD being picked, not the map
    doing anything, so it has to look identical across the two views. A node can be dragged-pinned and
    bulk-selected at once, so when both are on they stack as concentric rings rather than one replacing
    the other: blue inside (what you just did), accent outside (where you left it). */
-.gr-node.bulk-sel { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px rgba(91,155,213,0.9); }
-.gr-node.pinned.bulk-sel { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px rgba(91,155,213,0.9), 0 0 0 4px rgba(217,119,87,0.35); }
+.gr-node.bulk-sel { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px var(--bulk-ring); }
+.gr-node.pinned.bulk-sel { box-shadow: 0 1px 2px rgba(20,20,19,0.06), 0 0 0 2px var(--bulk-ring), 0 0 0 4px rgba(var(--accent-rgb),0.35); }
 /* Only the card you actually clicked gets picked out — a wash rather than an outline so it reads at
    a glance across a crowd without competing with the pinned ring next to it. Gray rather than accent
    — unlike the pinned ring or the connection border, this is a transient selection, not a standing
@@ -432,16 +496,16 @@ a { color: inherit; }
 /* The ◆ is a text glyph, so its font-size must counter-scale with zoom exactly as the label does —
    otherwise, zoomed in, it stays large and floats to the middle of its oversized line box instead of
    sitting by the first line. line-height:1 keeps its box the height of the glyph so it top-aligns. */
-.gr-node.conn .gr-icon { color: var(--accent); line-height: 1; margin-top: 1px; font-size: min(13px, calc(14px / var(--gr-zoom, 1))); }
+.gr-node.conn .gr-icon { color: var(--accent-text); line-height: 1; margin-top: 1px; font-size: min(13px, calc(14px / var(--gr-zoom, 1))); }
 /* Monochrome mode (GR_MONO): neutralise the type/connection colours. Interaction feedback — the
    pinned outline, the highlight, the link-target hover — stays accent, since that is action, not
    data. Remove this block's effect by setting GR_MONO=false; the coloured rules above return. */
-.gr-mono .gr-node { border-color: #cdccc4; }
+.gr-mono .gr-node { border-color: var(--mono-border); }
 .gr-mono .gr-node.conn { border-color: var(--accent); }
 .gr-mono .gr-icon { color: var(--text3); }
 
 .gr-caption { position: absolute; left: 12px; bottom: 10px; font-family: var(--mono); font-size: 10px; color: var(--text3); pointer-events: none; }
-.gr-tools { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-radius: var(--r); background: rgba(255,255,255,0.78); }
+.gr-tools { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-radius: var(--r); background: rgba(var(--surface-rgb),0.78); }
 /* Where there is a cursor, the corner is a hover zone and the bar is transparent until you reach for
    it — the collapsed card's icons do the same (see .card-quick). The bar keeps its box while hidden,
    which is what there is to hover; only the paint goes. The children are pointer-events:none until
@@ -460,7 +524,7 @@ a { color: inherit; }
 @media (hover: hover) {
   .gr-tools { background: transparent; transition: background 0.12s ease 0.15s; }
   .gr-tools > * { opacity: 0; pointer-events: none; transition: opacity 0.12s ease 0.15s, pointer-events 0.01s ease 0.15s; transition-behavior: allow-discrete; }
-  .gr-tools:hover { background: rgba(255,255,255,0.78); transition-delay: 0s; }
+  .gr-tools:hover { background: rgba(var(--surface-rgb),0.78); transition-delay: 0s; }
   .gr-tools:hover > * { opacity: 1; pointer-events: auto; transition-delay: 0s; }
 }
 /* .ge-chk: the Genes view's checkboxes, styled exactly as the Graph's. */
@@ -468,11 +532,11 @@ a { color: inherit; }
 .gr-check input, .ge-chk input { margin: 0; accent-color: var(--accent); cursor: pointer; }
 /* Thin and quiet: with a couple of thousand of them the web has to read as texture behind the
    cards, not as a drawing in its own right. */
-.gr-web { stroke: #d3d1c8; stroke-width: 0.6; }
+.gr-web { stroke: var(--web); stroke-width: 0.6; }
 /* Gene-layout web edges are drawn dark and let their per-band opacity do the fading, so a full gene
    overlap reads as a solid #3B3B3B line and a sparse one fades toward the background. Their width
    matches the orange connection edges (.gr-edge, 1.5). */
-.gr-web-band { stroke: #3B3B3B; stroke-width: 1.5; }
+.gr-web-band { stroke: var(--web-band); stroke-width: 1.5; }
 /* A drawn edge is a connection card's [[ref]] to another card — the one relationship the user
    authored by hand, so it gets the accent even in monochrome mode. */
 .gr-edge { stroke: var(--accent); stroke-width: 1.5; }
@@ -485,7 +549,7 @@ a { color: inherit; }
 /* Highlighted by the gene input: the named cards come forward, the rest fall back. Neither moves. */
 .gr-node.gr-hi { z-index: 4; }   /* it stands out by the others fading, not by a border of its own */
 .gr-node.link-target { cursor: pointer; }
-.gr-node.link-target:hover { border-color: var(--accent); box-shadow: 0 0 0 1.5px rgba(217,119,87,0.25); }
+.gr-node.link-target:hover { border-color: var(--accent); box-shadow: 0 0 0 1.5px rgba(var(--accent-rgb),0.25); }
 .gr-node.gr-dim { opacity: 0.25; }
 /* Web lines the highlight does not reach, faded to sit behind the ones it does. Multiplies with the
    band's own stroke-opacity in gene layout, so a sparse overlap that was already faint goes fainter
@@ -504,13 +568,13 @@ a { color: inherit; }
    transform), so vector-effect:non-scaling-stroke does nothing here — counter-scale by --ge-zoom
    instead, exactly like the node discs and labels, so width * scene-scale stays put. */
 .ge-edge { stroke-width: calc(1.4px / var(--ge-zoom, 1)); }
-.ge-nat-promote { stroke: #27AE60; } .ge-nat-suppress { stroke: #C0392B; } .ge-nat-modify { stroke: #2980B9; } .ge-nat-bind { stroke: #888; }
+.ge-nat-promote { stroke: var(--nat-promote); } .ge-nat-suppress { stroke: var(--nat-suppress); } .ge-nat-modify { stroke: var(--nat-modify); } .ge-nat-bind { stroke: var(--nat-bind); }
 /* stroke-opacity (not opacity): the dimming sets the `opacity` presentation ATTRIBUTE to 0, and a
    CSS `opacity` rule would override that attribute so complex edges never hid. stroke-opacity is a
    separate property that multiplies with the attribute instead. */
 .ge-complex { stroke-width: calc(1px / var(--ge-zoom, 1)); stroke-dasharray: calc(3px / var(--ge-zoom, 1)) calc(3px / var(--ge-zoom, 1)); stroke-opacity: 0.65; }
 /* Simple mode: one plain grey line per gene pair, undirected. No CSS `opacity` rule here either. */
-.ge-simple { stroke: #888; }
+.ge-simple { stroke: var(--nat-bind); }
 /* The node box wraps ONLY the dot (the label is positioned absolutely below it), so the
    translate(-50%,-50%) in geApplyDOM centres the DOT on the node's (x,y) — which is where edges
    connect. If the label were in flow the box centre would sit between dot and label, and edges
@@ -537,7 +601,7 @@ a { color: inherit; }
 .ge-node.ge-off { display: none; }   /* hidden by the search bar / facet filter (positions kept) */
 .ge-node.ge-dim { opacity: var(--ge-dim-node, 0.16); }
 .ge-node.ge-sel { z-index: 5; }
-.ge-node.ge-sel .ge-dot { border-color: var(--accent); box-shadow: 0 0 0 calc(3px / var(--ge-nodescale, 1)) rgba(217,119,87,0.4); }
+.ge-node.ge-sel .ge-dot { border-color: var(--accent); box-shadow: 0 0 0 calc(3px / var(--ge-nodescale, 1)) rgba(var(--accent-rgb),0.4); }
 .ge-tools { flex-wrap: wrap; max-width: min(92%, 760px); }
 .ge-filter-group { display: flex; gap: 10px; align-items: center; }
 /* Split view (P): a single-column panel of live cards on the right; the canvas shrinks.
@@ -575,11 +639,11 @@ a { color: inherit; }
    .ge-dot / .ge-offcard / .ge-sel / .ge-expanded) and inline-SVG edge samples. */
 .kh-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid rgba(20,20,19,0.28); vertical-align: -2px; }
 .kh-dot.kh-dashed { border-style: dashed; border-color: rgba(20,20,19,0.55); }
-.kh-dot.kh-sel { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(217,119,87,0.4); }
-.kh-dot.kh-halo { box-shadow: 0 0 0 2px rgba(20,20,19,0.10); }
+.kh-dot.kh-sel { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb),0.4); }
+.kh-dot.kh-halo { box-shadow: 0 0 0 2px rgba(var(--ink-rgb),0.10); }
 .kh-line { vertical-align: -1px; }
 .kh-note { margin: 6px 0 0; font-size: 12px; color: var(--text3); }
-.ge-nat-lab-promote { color: #27AE60; } .ge-nat-lab-suppress { color: #C0392B; } .ge-nat-lab-modify { color: #2980B9; } .ge-nat-lab-bind { color: #7a7a7a; }
+.ge-nat-lab-promote { color: var(--nat-promote); } .ge-nat-lab-suppress { color: var(--nat-suppress); } .ge-nat-lab-modify { color: var(--nat-modify); } .ge-nat-lab-bind { color: var(--nat-bind-lab); }
 /* Ghost nodes (M2): genes NOT in memento, surfaced by a live INDRA expansion.
    Hollow, dashed, chromosome-tinted outline — clearly "not yours yet", promotable. */
 /* Off-card genes — ghosts from an expansion, or genes you added by name — are NOT listed on any
@@ -591,17 +655,17 @@ a { color: inherit; }
 /* A "neighbours" (W) reveal: on a card, just not matching the current filter — dashed like an
    off-card ghost (mutually exclusive with it: a node needs cards to ever be scoped off in the first
    place) but NOT italic, since it IS documented; italic stays reserved for "not on any card". */
-.ge-node.ge-expanded .ge-dot { box-shadow: 0 0 0 calc(2px / var(--ge-nodescale, 1)) rgba(20,20,19,0.10), 0 1px 2px rgba(20,20,19,0.12); }
+.ge-node.ge-expanded .ge-dot { box-shadow: 0 0 0 calc(2px / var(--ge-nodescale, 1)) rgba(var(--ink-rgb),0.10), 0 1px 2px rgba(20,20,19,0.12); }
 /* Contextual action button, bottom-centre: expand a real node / add a ghost. */
 .ge-actions { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; display: flex; gap: 8px; }
 .ge-action { padding: 6px 15px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent);
   color: #fff; font-size: 12px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 8px rgba(20,20,19,0.18); }
-.ge-action.ge-action-alt { background: #fff; color: var(--accent); }   /* the secondary "Add" button */
+.ge-action.ge-action-alt { background: var(--surface); color: var(--accent-text); }   /* the secondary "Add" button */
 .ge-action:disabled { opacity: 0.55; cursor: default; }
-.ge-addgene-input { font-size: 12px; padding: 3px 8px; border: 1px solid var(--border2); border-radius: var(--r); width: 130px; background: #fff; color: var(--text); }
+.ge-addgene-input { font-size: 12px; padding: 3px 8px; border: 1px solid var(--border2); border-radius: var(--r); width: 130px; background: var(--input-bg); color: var(--text); }
 /* Refresh-all progress (M3), top-left of the canvas. */
 .ge-progress { position: absolute; left: 12px; top: 12px; z-index: 6; padding: 4px 10px; border-radius: var(--r);
-  background: rgba(255,255,255,0.9); font-family: var(--mono); font-size: 11px; color: var(--text2); box-shadow: 0 1px 4px rgba(20,20,19,0.12); }
+  background: rgba(var(--surface-rgb),0.9); font-family: var(--mono); font-size: 11px; color: var(--text2); box-shadow: 0 1px 4px rgba(20,20,19,0.12); }
 .tl-body { flex: 1 0 auto; display: flex; }
 /* Split view: clicking a task name opens that card beside the lanes (tlOpenCard). The framed
    rounded box moves from the view onto the timeline body alone, so the lanes look exactly as they
@@ -615,7 +679,7 @@ a { color: inherit; }
    The host stays flex:1 0 auto, so a long card grows the view and .main scrolls, exactly as a
    timeline with more rows than fit already does. */
 #timeline-view.tl-split { flex-direction: row; gap: 1.25rem; border: none; border-radius: 0; background: transparent; overflow: visible; }
-#timeline-view.tl-split .tl-body { flex: 1 1 0; min-width: 0; border: 1px solid var(--border); border-radius: var(--rl); background: #ffffff; overflow: hidden; }
+#timeline-view.tl-split .tl-body { flex: 1 1 0; min-width: 0; border: 1px solid var(--border); border-radius: var(--rl); background: var(--surface); overflow: hidden; }
 .tl-cards { display: none; }
 #timeline-view.tl-split .tl-cards { display: flex; flex-direction: column; gap: 8px;   /* the Collection's .item-col gap */
   flex: 0 0 50%; min-width: 0; max-width: var(--card-max); }
@@ -629,23 +693,23 @@ a { color: inherit; }
 .tl-left-inner { width: 216px; }
 .tl-left-head { height: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text3); cursor: pointer; }
 .tl-left-head:hover { color: var(--text2); }
-.tl-rowhead { position: relative; height: 40px; border-bottom: 1px solid #efeee9; display: flex; align-items: center; gap: 9px; padding: 0 12px 0 14px; }
-.tl-dot { width: 8px; height: 8px; border-radius: 2px; background: #c4c2b8; flex-shrink: 0; }
+.tl-rowhead { position: relative; height: 40px; border-bottom: 1px solid var(--tl-line); display: flex; align-items: center; gap: 9px; padding: 0 12px 0 14px; }
+.tl-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--tl-dot); flex-shrink: 0; }
 .tl-rowtitle { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; cursor: pointer; }
-.tl-rowtitle:hover { color: var(--accent); }
+.tl-rowtitle:hover { color: var(--accent-text); }
 /* The row whose card is open in the panel. No background tint: .tl-rowacts fades in over a --bg2
    gradient, which a tinted row would show a seam against on hover. The marker and the title carry
    it instead. */
-.tl-rowhead.tl-open .tl-rowtitle { color: var(--accent); font-weight: 600; }
+.tl-rowhead.tl-open .tl-rowtitle { color: var(--accent-text); font-weight: 600; }
 .tl-rowhead.tl-open .tl-dot { background: var(--accent); }
 /* Absolutely placed, so they cost the row title no width while hidden — the column is only 216px
    and the titles need all of it. The gradient fades the title's tail out under them on hover. */
-.tl-rowacts { position: absolute; right: 0; top: 0; height: 100%; display: flex; align-items: center; gap: 4px; padding: 0 10px 0 20px; opacity: 0; transition: opacity 0.15s; background: linear-gradient(to right, rgba(250,249,245,0), var(--bg2) 45%); }
+.tl-rowacts { position: absolute; right: 0; top: 0; height: 100%; display: flex; align-items: center; gap: 4px; padding: 0 10px 0 20px; opacity: 0; transition: opacity 0.15s; background: linear-gradient(to right, transparent, var(--bg2) 45%); }
 .tl-rowhead:hover .tl-rowacts { opacity: 1; }
 .tl-rowact { font-size: 12px; line-height: 1; cursor: pointer; padding: 2px; opacity: 0.55; }
 .tl-rowact:hover { opacity: 1; }
 .tl-rowact.add { color: var(--text2); }
-.tl-rowact.del { color: #c44; }
+.tl-rowact.del { color: var(--danger); }
 /* pan-x, not the bars'/grip's none: a single touch still has to pan the lane natively (there is no
    vertical content to pan anyway), but this stops iOS treating a two-finger touch here as a page
    pinch-zoom — that gesture is ours (see tlTouchDown) once a second finger lands on the background. */
@@ -656,7 +720,7 @@ a { color: inherit; }
 .tl-grid { position: absolute; inset: 0; pointer-events: none; }
 .tl-shade { position: absolute; top: 0; bottom: 0; background: var(--bg2); }
 .tl-gline { position: absolute; top: 0; bottom: 0; width: 1px; }
-.tl-axis { position: relative; height: 48px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.82); }
+.tl-axis { position: relative; height: 48px; border-bottom: 1px solid var(--border); background: rgba(var(--surface-rgb),0.82); }
 /* Ticks sit in the LOWER half of the axis and the Today pill in the upper: the pill is centred on
    the line, so whenever today happens to fall on a labelled tick the two would otherwise collide. */
 .tl-tick { position: absolute; top: 0; height: 48px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 4px 9px; }
@@ -664,19 +728,19 @@ a { color: inherit; }
 .tl-tick-b { font-size: 13px; line-height: 15px; font-weight: 500; color: var(--text2); }
 .tl-today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); z-index: 5; pointer-events: none; }
 .tl-today-pill { position: absolute; top: 2px; left: 1px; transform: translateX(-50%); background: var(--accent); color: #fff; font-family: var(--mono); font-size: 9px; font-weight: 600; line-height: 11px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.04em; text-transform: uppercase; }
-.tl-row { position: relative; height: 40px; border-bottom: 1px solid #efeee9; }
-.tl-row.focus { background: rgba(217, 119, 87, 0.07); }
-.tl-row.tl-open { background: rgba(217, 119, 87, 0.07); }   /* the lane half of .tl-rowhead.tl-open */
+.tl-row { position: relative; height: 40px; border-bottom: 1px solid var(--tl-line); }
+.tl-row.focus { background: rgba(var(--accent-rgb),0.07); }
+.tl-row.tl-open { background: rgba(var(--accent-rgb),0.07); }   /* the lane half of .tl-rowhead.tl-open */
 /* The same accent outline a pinned card carries, so a bar reads as the same kind of object. */
-.tl-bar { position: absolute; top: 7px; height: 26px; background: #e9e7df; border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(217,119,87,0.55); display: flex; align-items: center; padding: 0 10px; cursor: grab; touch-action: none; }
-.tl-bar-label { font-size: 12px; color: #33322f; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.tl-bar { position: absolute; top: 7px; height: 26px; background: var(--tl-bar); border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(var(--accent-rgb),0.55); display: flex; align-items: center; padding: 0 10px; cursor: grab; touch-action: none; }
+.tl-bar-label { font-size: 12px; color: var(--tl-bar-text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .tl-bar-label.untitled { font-family: var(--mono); color: var(--text3); }
 .tl-grab { position: absolute; top: 0; height: 100%; width: 9px; cursor: ew-resize; touch-action: none; }
 .tl-grab.l { left: 0; border-radius: 6px 0 0 6px; }
 .tl-grab.r { right: 0; border-radius: 0 6px 6px 0; }
-.tl-rename { width: 100%; min-width: 0; border: none; background: transparent; font-family: var(--font); font-size: 12px; font-weight: 500; color: #33322f; outline: none; padding: 0; }
+.tl-rename { width: 100%; min-width: 0; border: none; background: transparent; font-family: var(--font); font-size: 12px; font-weight: 500; color: var(--tl-bar-text); outline: none; padding: 0; }
 /* The due date is the entry's own `due` field — dragging this writes straight back to the card. */
-.tl-due { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #8c8c8a; z-index: 3; cursor: ew-resize; touch-action: none; }
+.tl-due { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--tl-due); z-index: 3; cursor: ew-resize; touch-action: none; }
 .tl-due-pill { position: absolute; top: 50%; left: 5px; transform: translateY(-50%); background: var(--bg3); color: var(--text2); font-family: var(--mono); font-size: 9px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
 /* The popover lives in a fixed layer on <body>, NOT inside the bar. The lanes container scrolls
    horizontally, and a scroll container clips both axes — so a popover parented to a bar in the top
@@ -685,17 +749,17 @@ a { color: inherit; }
 #app-pop { display: none; position: fixed; z-index: 60; }
 /* The timeline bar tooltip is a warm-grey bubble (#b1ada1) with dark text. (The graph and timeline
    task-label tooltips are cards — cardmode below — and don't use these dark-bubble styles.) */
-#app-pop.below .pop-arrow { top: auto; bottom: 100%; border-top: none; border-bottom: 6px solid #ffffff; }
-.pop { position: relative; background: #ffffff; color: var(--text); padding: 9px 12px; border-radius: 10px; box-shadow: 0 4px 20px rgba(20,20,19,0.22); white-space: nowrap; }
+#app-pop.below .pop-arrow { top: auto; bottom: 100%; border-top: none; border-bottom: 6px solid var(--surface); }
+.pop { position: relative; background: var(--surface); color: var(--text); padding: 9px 12px; border-radius: 10px; box-shadow: 0 4px 20px rgba(20,20,19,0.22); white-space: nowrap; }
 .pop-t { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
-.pop-r { font-family: var(--mono); font-size: 10px; color: #5c574c; }
+.pop-r { font-family: var(--mono); font-size: 10px; color: var(--pop-text); }
 .pop-tags { display: flex; gap: 4px; margin-top: 7px; flex-wrap: wrap; max-width: 320px; }
-.pop-tag { font-family: var(--mono); font-size: 10px; background: rgba(20,20,19,0.10); color: var(--text2); padding: 2px 6px; border-radius: 3px; }
+.pop-tag { font-family: var(--mono); font-size: 10px; background: rgba(var(--ink-rgb),0.10); color: var(--text2); padding: 2px 6px; border-radius: 3px; }
 .pop-acts { display: flex; gap: 12px; margin-top: 8px; font-family: var(--mono); font-size: 10px; }
-.pop-act { cursor: pointer; color: #5c574c; }
+.pop-act { cursor: pointer; color: var(--pop-text); }
 .pop-act:hover { color: var(--text); }
-.pop-act.del:hover { color: #a33; }
-.pop-arrow { position: absolute; top: 100%; left: 15px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid #ffffff; }
+.pop-act.del:hover { color: var(--danger-strong); }
+.pop-arrow { position: absolute; top: 100%; left: 15px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid var(--surface); }
 /* Card mode: the tooltip IS a card, so it brings its own background, border and shadow — the dark
    bubble would only be a box around a box. */
 #app-pop.cardmode .pop { background: transparent; color: inherit; padding: 0; box-shadow: none; white-space: normal; }
@@ -725,7 +789,7 @@ a { color: inherit; }
 [data-type="note"]        { --tc:#6b6b70; --tbg:rgba(95,94,90,0.10); }
 [data-type="plan"]        { --tc:#0F7B8A; --tbg:rgba(15,123,138,0.10); }
 [data-type="people"]      { --tc:#854F0B; --tbg:rgba(133,79,11,0.10); }
-[data-type="github"]      { --tc:var(--accent); --tbg:rgba(217,119,87,0.10); }
+[data-type="github"]      { --tc:var(--accent); --tbg:rgba(var(--accent-rgb),0.10); }
 [data-type="view"]        { --tc:#6E56CF; --tbg:rgba(110,86,207,0.10); }
 .type-badge svg { display: block; }
 .gh-issues-icon { font-size: 11px; cursor: pointer; opacity: 0.7; color: var(--text3); transition: opacity 0.15s; display: inline-flex; align-items: center; gap: 2px; }
@@ -811,6 +875,7 @@ a { color: inherit; }
       <div id="file-row"></div>
       <div id="gh-row"></div>
       <div id="vscode-row"></div>
+      <div id="theme-row"></div>
       <div id="build-row" style="font-size:10px;color:var(--text3);font-family:var(--mono);padding:6px 1.25rem 0"></div>
     </div>
   </div>
@@ -882,7 +947,7 @@ a { color: inherit; }
             </div>
             <div class="field field-full" id="field-due">
               <label>Due <span style="font-weight:400;opacity:0.5">(optional)</span></label>
-              <input type="date" id="f-due" style="width:auto;font-family:var(--font);font-size:13px;padding:6px 10px;background:#ffffff;border:1px solid var(--border);border-radius:var(--r);color:var(--text);outline:none">
+              <input type="date" id="f-due" style="width:auto;font-family:var(--font);font-size:13px;padding:6px 10px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:var(--r);color:var(--text);outline:none">
             </div>
             <div class="field field-full field-checks" id="field-checks">
               <label class="conn-check"><input type="checkbox" id="f-connection"> Connection</label>
@@ -1031,7 +1096,7 @@ const GH_ENTRIES_PATH = GH_KB_PATH + '/entries';
 const GH_BRANCH = 'main';
 // Shown in the sidebar. iOS caches this file hard, so without a visible stamp there is no way to
 // tell whether a device is running the build you just pushed. Bump it on every meaningful change.
-const APP_BUILD = '2026-11-18.1';
+const APP_BUILD = '2026-12-06.3';
 let _mdFailed = null;   // md() sets this when the markdown/math engines are missing or throw
 let items = [];
 // Type and Tag are multi-select facets: each chip toggles on and off on its own, and selecting
@@ -2385,7 +2450,7 @@ function renderCard(item, forceExpand, eagerBody) {
     const noTitle = !item.title;
     const bodyText = cardBodyText(item);
     // github cards: cheap esc + cached status (never md()); eager whenever chrome is expanded.
-    if(expChrome&&item.type==='github'&&item._ghFullName) { const desc = item.content ? '<p>'+esc(item.content)+'</p>' : ''; const cachedStatus = (item._ghCommits || item._ghIssuesRecent) ? ghBuildStatusHtml(item._ghCommits||[], item._ghIssuesRecent||[], item.title) : '<span style="color:var(--muted)">Loading…</span>'; return `<div class="card-content" id="cc-${item.id}">${desc}${desc?'<hr>':''}<div id="gh-status-${item.id}">${cachedStatus}</div></div>`; }
+    if(expChrome&&item.type==='github'&&item._ghFullName) { const desc = item.content ? '<p>'+esc(item.content)+'</p>' : ''; const cachedStatus = (item._ghCommits || item._ghIssuesRecent) ? ghBuildStatusHtml(item._ghCommits||[], item._ghIssuesRecent||[], item.title) : '<span style="color:var(--text3)">Loading…</span>'; return `<div class="card-content" id="cc-${item.id}">${desc}${desc?'<hr>':''}<div id="gh-status-${item.id}">${cachedStatus}</div></div>`; }
     if(eagerExp) {
       if(!bodyText.trim()) return '';
       return `<div class="card-content" id="cc-${item.id}">${md(bodyText)}</div>`;
@@ -2571,18 +2636,18 @@ function tlBodyHtml(rows){
     const left = i * px;
     if (shadeWeekends && (dow === 0 || dow === 6)) shades += `<div class="tl-shade" style="left:${left}px;width:${px}px"></div>`;
     if (px >= 58) {                       // Day: a column per day, labelled by weekday
-      lines += `<div class="tl-gline" style="left:${left}px;background:${monday ? '#d5d4cf' : '#efeee9'}"></div>`;
+      lines += `<div class="tl-gline" style="left:${left}px;background:${monday ? 'var(--border2)' : 'var(--tl-line)'}"></div>`;
       ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-t">${TL_WD[dow]}</span><span class="tl-tick-b">${dom}</span></div>`;
     } else if (perDayGrid) {              // Week: still a column per day, but only Mondays are named
-      lines += `<div class="tl-gline" style="left:${left}px;background:${monday || first ? '#d5d4cf' : '#f1f0ea'}"></div>`;
+      lines += `<div class="tl-gline" style="left:${left}px;background:${monday || first ? 'var(--border2)' : 'var(--tl-grid-faint)'}"></div>`;
       if (monday || first) ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-t">${TL_MO[mon]}</span><span class="tl-tick-b">${dom}</span></div>`;
     } else if (px >= 14) {                // Month: a line per week
       if (monday || first) {
-        lines += `<div class="tl-gline" style="left:${left}px;background:#d5d4cf"></div>`;
+        lines += `<div class="tl-gline" style="left:${left}px;background:var(--border2)"></div>`;
         ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-b">${TL_MO[mon]} ${dom}</span></div>`;
       }
     } else if (dom === 1 || first) {      // Quarter / Year: a line per month, the year marked in January
-      lines += `<div class="tl-gline" style="left:${left}px;background:${mon === 0 ? '#c9c8c2' : '#d5d4cf'}"></div>`;
+      lines += `<div class="tl-gline" style="left:${left}px;background:${mon === 0 ? 'var(--tl-grid-strong)' : 'var(--border2)'}"></div>`;
       ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-t">${mon === 0 || first ? d.getFullYear() : ''}</span><span class="tl-tick-b">${TL_MO[mon]}</span></div>`;
     }
   }
@@ -4928,9 +4993,9 @@ function geNodeHtml(n){
 // hold a constant on-screen size under zoom. Complex/bind edges are undirected: no head.
 function geMarkerDefs(){
   return `<defs>
-    <marker id="ge-mk-promote" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 Z" fill="#27AE60"></path></marker>
-    <marker id="ge-mk-modify" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2980B9"></path></marker>
-    <marker id="ge-mk-suppress" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M5,0.5 L5,9.5" fill="none" stroke="#C0392B" stroke-width="2.4" stroke-linecap="round"></path></marker>
+    <marker id="ge-mk-promote" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 Z" style="fill:var(--nat-promote)"></path></marker>
+    <marker id="ge-mk-modify" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 Z" style="fill:var(--nat-modify)"></path></marker>
+    <marker id="ge-mk-suppress" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M5,0.5 L5,9.5" fill="none" style="stroke:var(--nat-suppress)" stroke-width="2.4" stroke-linecap="round"></path></marker>
   </defs>`;
 }
 function geEdgesHtml(){
@@ -6889,7 +6954,7 @@ function renderSpecialCard(spec, item) {
   const age = item.date ? new Date() - new Date(item.date) : 0;
   const dateStr = !item.date ? '' : age < 86400000 ? fmtDateAgo(item.date) : Math.floor(age/86400000) + 'd ago';
   const stale = item.date && (new Date() - new Date(item.date)) > spec.staleDays*86400000;
-  return `<div class="digest-card special-card" onclick="editItem(event,'${spec.id}')">${dateStr ? '<div class="digest-date"' + (stale ? ' style="color:#c44"' : '') + '>Edited ' + esc(dateStr) + '</div>' : ''}<h2>${esc(spec.title)}</h2>${md(item.content)}${basePath?`<button class="special-vs" onclick="event.stopPropagation();openInVSCode('${spec.id}')" title="Open in VS Code">VS</button>`:''}</div>`;
+  return `<div class="digest-card special-card" onclick="editItem(event,'${spec.id}')">${dateStr ? '<div class="digest-date"' + (stale ? ' style="color:var(--danger)"' : '') + '>Edited ' + esc(dateStr) + '</div>' : ''}<h2>${esc(spec.title)}</h2>${md(item.content)}${basePath?`<button class="special-vs" onclick="event.stopPropagation();openInVSCode('${spec.id}')" title="Open in VS Code">VS</button>`:''}</div>`;
 }
 function renderInboxCard() {
   const text = window._kbInbox;
@@ -7633,9 +7698,9 @@ function keyHelpHtml(){
   // Legend swatches. Edge colours/heads mirror .ge-nat-* and geMarkerDefs() — keep them in sync.
   const dot = (chrom, cls = '') => `<span class="kh-dot${cls}" style="background:var(--chrom-${chrom})"></span>`;
   const line = (inner) => `<svg class="kh-line" width="30" height="10" viewBox="0 0 30 10">${inner}</svg>`;
-  const arrow = (c) => line(`<line x1="1" y1="5" x2="22" y2="5" stroke="${c}" stroke-width="1.6"></line><path d="M21,1.5 L29,5 L21,8.5 Z" fill="${c}"></path>`);
-  const tbar = (c) => line(`<line x1="1" y1="5" x2="25" y2="5" stroke="${c}" stroke-width="1.6"></line><line x1="27" y1="1.5" x2="27" y2="8.5" stroke="${c}" stroke-width="2.2" stroke-linecap="round"></line>`);
-  const plain = (extra = '') => line(`<line x1="1" y1="5" x2="29" y2="5" stroke="#888" stroke-width="1.6"${extra}></line>`);
+  const arrow = (c) => line(`<line x1="1" y1="5" x2="22" y2="5" style="stroke:${c}" stroke-width="1.6"></line><path d="M21,1.5 L29,5 L21,8.5 Z" style="fill:${c}"></path>`);
+  const tbar = (c) => line(`<line x1="1" y1="5" x2="25" y2="5" style="stroke:${c}" stroke-width="1.6"></line><line x1="27" y1="1.5" x2="27" y2="8.5" style="stroke:${c}" stroke-width="2.2" stroke-linecap="round"></line>`);
+  const plain = (extra = '') => line(`<line x1="1" y1="5" x2="29" y2="5" style="stroke:var(--nat-bind)" stroke-width="1.6"${extra}></line>`);
   return `<div class="tag-editor key-help">
     <div class="te-head">Cheat-sheet</div>
     <div class="key-help-cols">
@@ -7655,6 +7720,7 @@ function keyHelpHtml(){
       ${row('Esc','Close / clear, step by step — never the search')}
       ${row2('<kbd>Esc</kbd> <kbd>Esc</kbd>','Clear the search — once Esc has nothing left to close')}
       ${row('M / \\','Hide / show the sidebar')}
+      ${row('⇧D','Dark / light mode')}
       ${row('?','This cheat-sheet')}
     </table></div>
     <div><h3>Genes view</h3><table>
@@ -7691,9 +7757,9 @@ function keyHelpHtml(){
       ${row2(dot('auto', ' kh-halo'), 'Grey halo — already expanded')}
     </table>
     <h3>Legend — edges</h3><table>
-      ${row2(arrow('#27AE60'), 'Promotes (activation)')}
-      ${row2(tbar('#C0392B'), 'Suppresses (inhibition)')}
-      ${row2(arrow('#2980B9'), 'Modifies (phosphorylation & other PTMs)')}
+      ${row2(arrow('var(--nat-promote)'), 'Promotes (activation)')}
+      ${row2(tbar('var(--nat-suppress)'), 'Suppresses (inhibition)')}
+      ${row2(arrow('var(--nat-modify)'), 'Modifies (phosphorylation & other PTMs)')}
       ${row2(plain(), 'Binds — undirected')}
       ${row2(plain(' stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.65"'), 'Complex co-membership (toggle B)')}
     </table>
@@ -7793,6 +7859,13 @@ document.addEventListener('keydown', async e=>{
     const active = document.activeElement;
     const inField = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
     if(!inField && document.getElementById('app-area').style.display!=='none'){ e.preventDefault(); toggleSidebar(); return; }
+  }
+  // ⇧D toggles dark mode. Physical key, so it works on any layout; Shift because it is rare and D
+  // alone is the Dashboard. Works on the connect screen too: the theme is not about the app's data.
+  if(e.code==='KeyD' && e.shiftKey && !e.altKey && !e.metaKey && !e.ctrlKey){
+    const active = document.activeElement;
+    const inField = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
+    if(!inField){ e.preventDefault(); toggleTheme(); return; }
   }
   // ? needs Shift on most layouts (and lives elsewhere on others), so it can't sit in the
   // no-modifier block above — match the produced character instead of the physical key.
@@ -8627,13 +8700,13 @@ function ghPromptPat() {
     const overlay = document.createElement('div');
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:10000;display:flex;align-items:center;justify-content:center;padding:1rem';
     overlay.innerHTML = `
-      <form style="background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:1rem;max-width:420px;width:100%;display:flex;flex-direction:column;gap:0.75rem" autocomplete="on">
-        <label style="font-size:14px;color:var(--text1)">GitHub Personal Access Token</label>
+      <form style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;max-width:420px;width:100%;display:flex;flex-direction:column;gap:0.75rem" autocomplete="on">
+        <label style="font-size:14px;color:var(--text)">GitHub Personal Access Token</label>
         <input type="text" name="username" autocomplete="username" value="github.com" style="display:none" readonly>
-        <input type="password" name="password" autocomplete="current-password" placeholder="ghp_…" style="padding:0.5rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text1);font-size:16px" required>
+        <input type="password" name="password" autocomplete="current-password" placeholder="ghp_…" style="padding:0.5rem;border:1px solid var(--input-border);border-radius:4px;background:var(--input-bg);color:var(--text);font-size:16px" required>
         <div style="display:flex;gap:0.5rem;justify-content:flex-end">
-          <button type="button" class="sb-action" data-cancel>Cancel</button>
-          <button type="submit" class="sb-action">Save</button>
+          <button type="button" class="btn btn-sm" data-cancel>Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary">Save</button>
         </div>
       </form>`;
     document.body.appendChild(overlay);
@@ -8813,7 +8886,7 @@ function ghBuildStatusHtml(commits, issues, repoName) {
       // Handle both raw API format and cached format
       const ago = fmtDate(c.date || (c.commit && c.commit.author.date));
       const msg = esc(c.msg || (c.commit && c.commit.message.split('\n')[0]) || '');
-      h += `<li>${msg} <span style="color:var(--muted)">${ago}</span></li>`;
+      h += `<li>${msg} <span style="color:var(--text3)">${ago}</span></li>`;
     }
     h += '</ul>';
   } else {
@@ -9393,6 +9466,29 @@ function toggleSidebar(force) {
   if (force === undefined && (mainView === 'list' || mainView === 'dash')) setTimeout(renderList, 250);
 }
 try { if (localStorage.getItem('sb_collapsed') === '1') toggleSidebar(true); } catch {}
+
+// Dark mode (VS Code "Dark Modern"). The whole palette is CSS variables keyed off
+// html[data-theme="dark"], so switching repaints every view in place: nothing re-renders. The
+// #theme-boot script in <head> applies a stored choice before first paint; this only toggles it.
+const THEME_COLOR = { light: '#F5F4EF', dark: '#181818' };   // the browser/PWA title bar
+function isDarkTheme() { return document.documentElement.dataset.theme === 'dark'; }
+function setTheme(dark) {
+  const root = document.documentElement;
+  if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? THEME_COLOR.dark : THEME_COLOR.light);
+  // iOS home-screen app: read at launch, so a switch shows there from the next launch on.
+  const bar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (bar) bar.setAttribute('content', dark ? 'black' : 'default');
+  updateThemeRow();
+}
+function toggleTheme() { setTheme(!isDarkTheme()); }
+function updateThemeRow() {
+  const row = document.getElementById('theme-row');
+  row.innerHTML = `<button class="sb-link" onclick="toggleTheme()" title="Switch theme (⇧D)">${isDarkTheme() ? '☀ Light mode' : '◐ Dark mode'}</button>`;
+}
+updateThemeRow();
 
 // --- Init ---
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');

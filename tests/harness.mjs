@@ -8,7 +8,8 @@ const HTML = new URL('../memento.html', import.meta.url);
 
 function extractInlineJs(full = false) {
   const src = fs.readFileSync(HTML, 'utf8');
-  const blocks = [...src.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  // #theme-boot is the one-line pre-paint theme script in <head>; tests/theme.test.mjs runs it on its own.
+  const blocks = [...src.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\bid="theme-boot")[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   if (blocks.length !== 1) throw new Error(`expected 1 inline script, got ${blocks.length}`);
   const js = blocks[0];
   if (full) return js;   // includes the boot section

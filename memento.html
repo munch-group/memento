@@ -55,6 +55,7 @@
   --nat-promote: #27AE60; --nat-suppress: #C0392B; --nat-modify: #2980B9; --nat-bind: #888; --nat-bind-lab: #7a7a7a;
   --web: #d3d1c8; --web-band: #3B3B3B; --mono-border: #cdccc4;
   --tl-line: #efeee9; --tl-grid-faint: #f1f0ea; --tl-grid-strong: #c9c8c2; --tl-dot: #c4c2b8;
+  --tl-weekday: var(--surface); --tl-grid-mid: var(--border2);   /* lane background; Monday / week / month lines */
   --tl-bar: #e9e7df; --tl-bar-text: #33322f; --tl-due: #8c8c8a;
 }
 /* Dark mode: VS Code's "Dark Modern" theme. Toggled by the sidebar button or ⇧D (toggleTheme), stored
@@ -84,8 +85,11 @@ html[data-theme="dark"] {
   --pop-text: #9D9D9D;
   --nat-promote: #3FB950; --nat-suppress: #F85149; --nat-modify: #3794FF; --nat-bind: #8B8B8B; --nat-bind-lab: #8B8B8B;
   --web: #333333; --web-band: #C8C8C8; --mono-border: #454545;
-  --tl-line: #262626; --tl-grid-faint: #232323; --tl-grid-strong: #4A4A4A; --tl-dot: #6E7681;
-  --tl-bar: #2B2B2B; --tl-bar-text: #CCCCCC; --tl-due: #9D9D9D;
+  /* The weekday field is lighter than every gridline, as in light mode, so the lines read as darker
+     seams; weekends (--bg2) stay darkest. Bars sit a step above the field. */
+  --tl-weekday: #2B2B2B; --tl-grid-mid: #1C1C1C;
+  --tl-line: #232323; --tl-grid-faint: #262626; --tl-grid-strong: #141414; --tl-dot: #6E7681;
+  --tl-bar: #383838; --tl-bar-text: #CCCCCC; --tl-due: #9D9D9D;
 }
 /* Card-type colours, lifted for a dark background (VS Code's token palette). github follows the accent. */
 html[data-theme="dark"] [data-type="source"]  { --tc:#4FA6E8; --tbg:rgba(79,166,232,0.12); }
@@ -713,7 +717,7 @@ a { color: inherit; }
 /* pan-x, not the bars'/grip's none: a single touch still has to pan the lane natively (there is no
    vertical content to pan anyway), but this stops iOS treating a two-finger touch here as a page
    pinch-zoom — that gesture is ours (see tlTouchDown) once a second finger lands on the background. */
-.tl-lanes { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; cursor: grab; touch-action: pan-x; }
+.tl-lanes { flex: 1; min-width: 0; background: var(--tl-weekday); overflow-x: auto; overflow-y: hidden; cursor: grab; touch-action: pan-x; }
 /* min-height so the grid, the weekend shading and the Today line run to the bottom of the panel
    rather than stopping at the last row. */
 .tl-inner { position: relative; min-height: 100%; }
@@ -1096,7 +1100,7 @@ const GH_ENTRIES_PATH = GH_KB_PATH + '/entries';
 const GH_BRANCH = 'main';
 // Shown in the sidebar. iOS caches this file hard, so without a visible stamp there is no way to
 // tell whether a device is running the build you just pushed. Bump it on every meaningful change.
-const APP_BUILD = '2026-12-06.3';
+const APP_BUILD = '2026-12-07.1';
 let _mdFailed = null;   // md() sets this when the markdown/math engines are missing or throw
 let items = [];
 // Type and Tag are multi-select facets: each chip toggles on and off on its own, and selecting
@@ -2636,18 +2640,18 @@ function tlBodyHtml(rows){
     const left = i * px;
     if (shadeWeekends && (dow === 0 || dow === 6)) shades += `<div class="tl-shade" style="left:${left}px;width:${px}px"></div>`;
     if (px >= 58) {                       // Day: a column per day, labelled by weekday
-      lines += `<div class="tl-gline" style="left:${left}px;background:${monday ? 'var(--border2)' : 'var(--tl-line)'}"></div>`;
+      lines += `<div class="tl-gline" style="left:${left}px;background:${monday ? 'var(--tl-grid-mid)' : 'var(--tl-line)'}"></div>`;
       ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-t">${TL_WD[dow]}</span><span class="tl-tick-b">${dom}</span></div>`;
     } else if (perDayGrid) {              // Week: still a column per day, but only Mondays are named
-      lines += `<div class="tl-gline" style="left:${left}px;background:${monday || first ? 'var(--border2)' : 'var(--tl-grid-faint)'}"></div>`;
+      lines += `<div class="tl-gline" style="left:${left}px;background:${monday || first ? 'var(--tl-grid-mid)' : 'var(--tl-grid-faint)'}"></div>`;
       if (monday || first) ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-t">${TL_MO[mon]}</span><span class="tl-tick-b">${dom}</span></div>`;
     } else if (px >= 14) {                // Month: a line per week
       if (monday || first) {
-        lines += `<div class="tl-gline" style="left:${left}px;background:var(--border2)"></div>`;
+        lines += `<div class="tl-gline" style="left:${left}px;background:var(--tl-grid-mid)"></div>`;
         ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-b">${TL_MO[mon]} ${dom}</span></div>`;
       }
     } else if (dom === 1 || first) {      // Quarter / Year: a line per month, the year marked in January
-      lines += `<div class="tl-gline" style="left:${left}px;background:${mon === 0 ? 'var(--tl-grid-strong)' : 'var(--border2)'}"></div>`;
+      lines += `<div class="tl-gline" style="left:${left}px;background:${mon === 0 ? 'var(--tl-grid-strong)' : 'var(--tl-grid-mid)'}"></div>`;
       ticks += `<div class="tl-tick" style="left:${left}px"><span class="tl-tick-t">${mon === 0 || first ? d.getFullYear() : ''}</span><span class="tl-tick-b">${TL_MO[mon]}</span></div>`;
     }
   }

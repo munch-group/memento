@@ -1,24 +1,24 @@
 ## Today
 - Email
+- srun -A xy-drive -t 0-08:00:00 -c 2 --mem-per-cpu 8g -J claude-session --pty walls --slurm -- claude --resume 2efc8fcc-8510-4108-b170-43fb27565698
+- Check up on Erik's paper
+- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 - Science review
+- Feedback for mandatory assignments and announcement about it
+- Plan/tidy in Memento
 
 ## Week
 - Set up mac mini as "remote" machine safe for Claude and strip it of all sensitive information (maybe just reinstall it) - add `"remoteControlAtStartup": true` to ~/.claude/settings.json
-- Announcement about mandatory assignment
-- Check up on Erik's paper
-- Plan/tidy in Memento
-- Parse and correct mandatory assignments
 - BiRC morning presentation
-- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
+- Baboon calling
 - Meld in om ny dato for MBG internal seminar in the spring.
-- Prepare Zoom with Celia about African genomes
+- Get back to Celia and prepare Zoom about African genomes
 - Read primate paper before next baboon call
 - PsychENCODE access request
 - Finish [[mu2ewecoa8tg|Overview / Tidy plan]] 
 
 ## Month
 - Funding wrap-up incl. UKbiobank and publication charges for Meritxell's paper
-- Baboon calling
 - Hypothesis [[mndbilmcd0xt|Meiotic drive as engine of change]] 
 - Finish Phasic refactor [[mrma9fvk3v68|Phasic plan]]
 - [Configure Claude permissions](https://code.claude.com/docs/en/permissions)

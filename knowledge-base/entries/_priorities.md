@@ -19,6 +19,7 @@
 
 ## Month
 - Funding wrap-up incl. UKbiobank and publication charges for Meritxell's paper
+- Poster for Edinburgh
 - Hypothesis [[mndbilmcd0xt|Meiotic drive as engine of change]] 
 - Finish Phasic refactor [[mrma9fvk3v68|Phasic plan]]
 - [Configure Claude permissions](https://code.claude.com/docs/en/permissions)

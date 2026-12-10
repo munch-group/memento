@@ -1,14 +1,18 @@
 ## Today
 - Email
-- BiRC talk
-- srun -A xy-drive -t 0-08:00:00 -c 2 --mem-per-cpu 8g -J claude-session --pty walls --slurm -- claude --resume 2efc8fcc-8510-4108-b170-43fb27565698
-- Check up on Erik's paper
-- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
+- Ellen om RejsUd
+- BiRC TAs
+- Thomas om aflyst GT
 - Science review
-- Feedback for mandatory assignments and announcement about it
-- Plan/tidy in Memento
+- srun -t 7-00:00:00 -c --mem-per-cpu 8G -J claude-$(date +"%F-%H:%M:%S") --pty walls --slurm -- claude --resume 2efc8fcc-8510-4108-b170-43fb27565698
 
 ## Week
+- Feedback for mandatory assignments and announcement about it
+- Check up on Erik's paper
+- Plan/tidy in Memento
+- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
+- BiRC talk
+- Poster for Edinburgh: https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xfDPY9phsUucNzrA_Ox75GDRgK0TwK9PiTlrHMw25VtUOUxFQjZLSjVGTUg5TjJXSjNBWU1FUTFUQiQlQCN0PWcu
 - Set up mac mini as "remote" machine safe for Claude and strip it of all sensitive information (maybe just reinstall it) - add `"remoteControlAtStartup": true` to ~/.claude/settings.json
 - BiRC morning presentation
 - Baboon calling

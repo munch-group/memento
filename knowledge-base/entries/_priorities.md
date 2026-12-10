@@ -1,5 +1,6 @@
 ## Today
 - Email
+- BiRC talk
 - srun -A xy-drive -t 0-08:00:00 -c 2 --mem-per-cpu 8g -J claude-session --pty walls --slurm -- claude --resume 2efc8fcc-8510-4108-b170-43fb27565698
 - Check up on Erik's paper
 - Shannon's papers  [[mui1eaefsta4|Shannon plan]]

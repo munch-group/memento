@@ -3,6 +3,7 @@
 
 ## TODO
 - Read [[mx5xszar4c2l|Bioinformatics Evaluation]]
+- Hypothes.is comments from TAs
 - Give students and impression of what Bioinf exam questions look like.
 - Praktisk vejledning - praktisk forklaring af gennemgang af kode
 - https://gradual-disempowerment.ai/

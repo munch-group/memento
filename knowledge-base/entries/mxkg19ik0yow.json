@@ -1,0 +1,27 @@
+{
+  "id": "mxkg19ik0yow",
+  "type": "note",
+  "title": "NNF unsolicited enquires",
+  "genes": [],
+  "tags": [
+    "Funding"
+  ],
+  "source": "",
+  "connection": false,
+  "archived": false,
+  "pinned": false,
+  "due": "",
+  "date": "2026-12-12T13:34:53.880Z",
+  "synced": false,
+  "schedule": {
+    "subtasks": [
+      {
+        "id": "smxkg19ikm0i",
+        "title": "",
+        "start": "2026-12-12",
+        "end": "2026-12-14"
+      }
+    ]
+  },
+  "_sortTag": ""
+}

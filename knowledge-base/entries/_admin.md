@@ -6,6 +6,7 @@
 
 # Conferences
 - Hotel and flight for Edinburgh
+- Sign up for SMBE27
 
 # Funding
 - Spend remaining funds and wrap up Lundbeck grant

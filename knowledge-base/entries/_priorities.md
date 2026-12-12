@@ -23,6 +23,7 @@
 - Finish [[mu2ewecoa8tg|Overview / Tidy plan]] 
 
 ## Month
+- Kaffemøde med Laura Thøgersen (phd stud)
 - Funding wrap-up incl. UKbiobank and publication charges for Meritxell's paper
 - Poster for Edinburgh
 - Hypothesis [[mndbilmcd0xt|Meiotic drive as engine of change]] 

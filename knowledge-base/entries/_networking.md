@@ -6,6 +6,7 @@ Update homepage, Complete or remove hypothesis doc
 - Christian Damgaard on [[mui28tnrkim7|circRNA plan]]
 
 ## Conferences and visits
+- [SMBE27](https://smbe2027.org/)
 - [Popgroup 2027](https://popgroup60.com/) Glasgow
 - [Recombinant Genealogies](https://royalsociety.org/science-events-and-lectures/2027/04/recombinant-genealogies/) Edinburgh
 - [ProbGen 2027](https://meetings.cshl.edu/meetings.aspx?meet=probgen)

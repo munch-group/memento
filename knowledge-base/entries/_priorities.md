@@ -3,6 +3,7 @@
 - BiRC talk
 
 ## Week
+- Continue migrating repos to the copier setup (there is a "continue-prompt" in ~/Dmunch-group-library/CLAUDE.md)
 - Feedback for mandatory assignments and announcement about it
 - Check up on Erik's paper
 - Plan/tidy in Memento

@@ -1,0 +1,10 @@
+## Rapidly Evolving Epigenetic Controlling Factors of Meiotic Recombination
+
+**Presenter:** Linda Odenthal-Hesse, *Max Planck Institute For Evolutionary Biology*
+
+**Abstract:** Meiotic recombination is essential for gamete formation, with errors leading to miscarriage and infertility. In most vertebrates, recombination is non-random and specified by the rapidly evolving histone methyltransferase PRDM9, which marks chromatin accessibility and defines recombination hotspots. Here, we present a second rapidly evolving epigenetic control system that acts with PRDM9 to regulate meiotic recombination and fertility.<br />By isolating Prdm9 alleles from hundreds of wild mouse samples worldwide, we identified over 40 novel alleles. We integrated alleles reported in GenBank and characterized more than 250 distinct Prdm9 alleles using phylogenetic reconstruction methods tailored to the Prdm9 coding minisatellite. We observed lineage-specific evolutionary dynamics across mice.<br />Prdm9 is also a hybrid sterility gene that acts together with the Hstx2 locus. In collaboration with the Forejt laboratory, we resolved the Hstx2 locus and revealed a microRNA-mediated pachytene checkpoint in which copy-number variation modulates fertility and genome-wide recombination rates. Comparative genomics across sterile and fertile mouse strains has now revealed those mature miRNAs that are functionally divergent between the sterility and fertility alleles of Hstx2. Targets were in silico predicted and validated by differential expression levels in testicular cells of sterile and fertile mice.<br />Finally, we show that Prdm9 and Hstx2 alleles both affect crossover frequency and fine-scale recombination resolution across intersubspecific and intrasubspecific hotspots in fertile mice. We tested three hotspots activated by different Prdm9 alleles, including a human transgene. Together, our results link these two rapidly evolving loci to their roles in recombination, reproductive isolation, and infertility.
+
+### Notes
+- More mir copies -> more strict checkpoint
+
+---

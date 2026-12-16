@@ -1,16 +1,13 @@
 ## Today
-- Science review
-- BiRC talk
+- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 
 ## Week
 - Continue migrating repos to the copier setup (there is a "continue-prompt" in ~/Dmunch-group-library/CLAUDE.md)
 - Feedback for mandatory assignments and announcement about it
 - Check up on Erik's paper
 - Plan/tidy in Memento
-- Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 - Poster for Edinburgh: https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xfDPY9phsUucNzrA_Ox75GDRgK0TwK9PiTlrHMw25VtUOUxFQjZLSjVGTUg5TjJXSjNBWU1FUTFUQiQlQCN0PWcu
 - Set up mac mini as "remote" machine safe for Claude and strip it of all sensitive information (maybe just reinstall it) - add `"remoteControlAtStartup": true` to ~/.claude/settings.json
-- BiRC morning presentation
 - Baboon calling
 - Meld in om ny dato for MBG internal seminar in the spring.
 - Get back to Celia and prepare Zoom about African genomes

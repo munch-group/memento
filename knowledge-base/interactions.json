@@ -15824,6 +15824,20 @@
    "start": 66386816,
    "end": 66491656
   },
+  "MAP2K3": {
+   "symbol": "MAP2K3",
+   "hgnc": "6843",
+   "chrom": "17",
+   "start": 21284672,
+   "end": 21315240
+  },
+  "MAP2K4": {
+   "symbol": "MAP2K4",
+   "hgnc": "6844",
+   "chrom": "17",
+   "start": 12020808,
+   "end": 12143830
+  },
   "MAP2K4P1": null,
   "MAP2K5": {
    "symbol": "MAP2K5",
@@ -15867,12 +15881,26 @@
    "start": 19360056,
    "end": 19515513
   },
+  "MAP3K2": {
+   "symbol": "MAP3K2",
+   "hgnc": "6854",
+   "chrom": "2",
+   "start": 127298668,
+   "end": 127388465
+  },
   "MAP3K20": {
    "symbol": "MAP3K20",
    "hgnc": "17797",
    "chrom": "2",
    "start": 173057181,
    "end": 173268909
+  },
+  "MAP3K3": {
+   "symbol": "MAP3K3",
+   "hgnc": "6855",
+   "chrom": "17",
+   "start": 63622379,
+   "end": 63696310
   },
   "MAP3K7": {
    "symbol": "MAP3K7",
@@ -15971,6 +15999,13 @@
    "chrom": "15",
    "start": 51952106,
    "end": 52067375
+  },
+  "MAPK7": {
+   "symbol": "MAPK7",
+   "hgnc": "6880",
+   "chrom": "17",
+   "start": 19377721,
+   "end": 19383544
   },
   "MAPK8": {
    "symbol": "MAPK8",
@@ -32872,9 +32907,13 @@
   "MAOA": "2026-10-04",
   "MAOB": "2026-10-04",
   "MAP1B": "2026-10-04",
+  "MAP2K3": "2026-12-16",
+  "MAP2K4": "2026-12-16",
   "MAP3K1": "2026-10-04",
   "MAP3K14": "2026-10-04",
   "MAP3K15": "2026-10-04",
+  "MAP3K2": "2026-12-16",
+  "MAP3K3": "2026-12-16",
   "MAP7": "2026-10-04",
   "MAP7D1": "2026-10-04",
   "MAP7D2": "2026-10-04",
@@ -32882,6 +32921,7 @@
   "MAP9": "2026-10-04",
   "MAPK1": "2026-10-04",
   "MAPK3": "2026-10-04",
+  "MAPK7": "2026-12-16",
   "MAPK8": "2026-10-04",
   "MAPK8IP1": "2026-10-04",
   "MAPK8IP3": "2026-10-04",
@@ -34276,6 +34316,18 @@
     "Archaic",
     "Xi",
     "fact",
+    "gene-set"
+   ]
+  },
+  "CDH1": {
+   "hgnc": null,
+   "chrom": "16",
+   "start": null,
+   "end": null,
+   "cards": [
+    "msoa7snwv9ow"
+   ],
+   "groups": [
     "gene-set"
    ]
   },
@@ -36578,6 +36630,26 @@
     "gene-set"
    ]
   },
+  "MAP2K3": {
+   "hgnc": "6843",
+   "chrom": "17",
+   "start": 21284672,
+   "end": 21315240,
+   "cards": [
+    "mxq4gy1aozhg"
+   ],
+   "groups": []
+  },
+  "MAP2K4": {
+   "hgnc": "6844",
+   "chrom": "17",
+   "start": 12020808,
+   "end": 12143830,
+   "cards": [
+    "mxq4gc91q5zr"
+   ],
+   "groups": []
+  },
   "MAP3K1": {
    "hgnc": "6848",
    "chrom": "5",
@@ -36620,6 +36692,26 @@
     "gene-set"
    ]
   },
+  "MAP3K2": {
+   "hgnc": "6854",
+   "chrom": "2",
+   "start": 127298668,
+   "end": 127388465,
+   "cards": [
+    "mxq4grlq21xk"
+   ],
+   "groups": []
+  },
+  "MAP3K3": {
+   "hgnc": "6855",
+   "chrom": "17",
+   "start": 63622379,
+   "end": 63696310,
+   "cards": [
+    "mxq4bvv4bif1"
+   ],
+   "groups": []
+  },
   "MAP7D3": {
    "hgnc": "25742",
    "chrom": "X",
@@ -36637,6 +36729,16 @@
     "fact",
     "gene-set"
    ]
+  },
+  "MAPK7": {
+   "hgnc": "6880",
+   "chrom": "17",
+   "start": 19377721,
+   "end": 19383544,
+   "cards": [
+    "mxq4gmfzv00s"
+   ],
+   "groups": []
   },
   "MAPT": {
    "hgnc": "6893",
@@ -60986,6 +61088,60 @@
   },
   {
    "a": "AKT1",
+   "b": "MAP2K3",
+   "t": "Acetylation",
+   "belief": 0.472,
+   "n": 2,
+   "pmid": "23762381",
+   "dir": "ab"
+  },
+  {
+   "a": "AKT1",
+   "b": "MAP2K3",
+   "t": "Phosphorylation",
+   "belief": 0.557,
+   "n": 2,
+   "pmid": "23762381",
+   "dir": "ab"
+  },
+  {
+   "a": "AKT1",
+   "b": "MAP2K4",
+   "t": "Activation",
+   "belief": 0.551,
+   "n": 2,
+   "pmid": "25945080",
+   "dir": "ba"
+  },
+  {
+   "a": "AKT1",
+   "b": "MAP2K4",
+   "t": "Inhibition",
+   "belief": 0.728,
+   "n": 7,
+   "pmid": "11707464",
+   "dir": "ab"
+  },
+  {
+   "a": "AKT1",
+   "b": "MAP2K4",
+   "t": "Phosphorylation",
+   "belief": 0.919,
+   "n": 7,
+   "pmid": "11707464",
+   "dir": "ab"
+  },
+  {
+   "a": "AKT1",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.372,
+   "n": 1,
+   "pmid": "40127145",
+   "dir": "ba"
+  },
+  {
+   "a": "AKT1",
    "b": "MAPK8IP1",
    "t": "Activation",
    "belief": 0.807,
@@ -82388,11 +82544,38 @@
   },
   {
    "a": "BDNF",
+   "b": "MAP3K2",
+   "t": "Activation",
+   "belief": 0.366,
+   "n": 3,
+   "pmid": "17003042",
+   "dir": "ab"
+  },
+  {
+   "a": "BDNF",
    "b": "MAPK1",
    "t": "Activation",
    "belief": 0.689,
    "n": 11,
    "pmid": "22563458",
+   "dir": "ab"
+  },
+  {
+   "a": "BDNF",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.633,
+   "n": 28,
+   "pmid": "18407464",
+   "dir": "ab"
+  },
+  {
+   "a": "BDNF",
+   "b": "MAPK7",
+   "t": "Phosphorylation",
+   "belief": 0.753,
+   "n": 12,
+   "pmid": "28749471",
    "dir": "ab"
   },
   {
@@ -86821,6 +87004,15 @@
    "belief": 0.503,
    "n": 3,
    "pmid": "39601917",
+   "dir": "ba"
+  },
+  {
+   "a": "BNC2",
+   "b": "MIR892A",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
+   "pmid": "27418678",
    "dir": "ba"
   },
   {
@@ -94762,6 +94954,24 @@
    "dir": "ab"
   },
   {
+   "a": "CCNE1",
+   "b": "CDK2",
+   "t": "Activation",
+   "belief": 0.883,
+   "n": 41,
+   "pmid": "37994116",
+   "dir": "ab"
+  },
+  {
+   "a": "CCNE1",
+   "b": "MIR892B",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "27573859",
+   "dir": "ba"
+  },
+  {
    "a": "CCRL2",
    "b": "CP",
    "t": "Activation",
@@ -94940,6 +95150,15 @@
    "n": 2,
    "pmid": "40699635",
    "dir": "ab"
+  },
+  {
+   "a": "CD226",
+   "b": "MIR892A",
+   "t": "DecreaseAmount",
+   "belief": 0.754,
+   "n": 4,
+   "pmid": "27883251",
+   "dir": "ba"
   },
   {
    "a": "CD33",
@@ -95462,6 +95681,24 @@
    "n": 1,
    "pmid": "28420430",
    "dir": "ab"
+  },
+  {
+   "a": "CDH1",
+   "b": "CDK2",
+   "t": "Inhibition",
+   "belief": 0.714,
+   "n": 17,
+   "pmid": "17664332",
+   "dir": "ba"
+  },
+  {
+   "a": "CDH1",
+   "b": "CDK2",
+   "t": "Phosphorylation",
+   "belief": 0.815,
+   "n": 44,
+   "pmid": "28122958",
+   "dir": "ba"
   },
   {
    "a": "CDH23",
@@ -96338,6 +96575,15 @@
   },
   {
    "a": "CDK2",
+   "b": "PRKAR1A",
+   "t": "Phosphorylation",
+   "belief": 0.797,
+   "n": 53,
+   "pmid": "18212344",
+   "dir": "ab"
+  },
+  {
+   "a": "CDK2",
    "b": "PRR19",
    "t": "Activation",
    "belief": 0.372,
@@ -96955,6 +97201,24 @@
    "belief": 0.827,
    "n": 11,
    "pmid": "22388889",
+   "dir": "ab"
+  },
+  {
+   "a": "CDK5",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.665,
+   "n": 5,
+   "pmid": "27735944",
+   "dir": "ab"
+  },
+  {
+   "a": "CDK5",
+   "b": "MAPK7",
+   "t": "Phosphorylation",
+   "belief": 0.914,
+   "n": 11,
+   "pmid": "27735944",
    "dir": "ab"
   },
   {
@@ -99106,6 +99370,15 @@
    "belief": 0.436,
    "n": 1,
    "pmid": "22505926",
+   "dir": "ba"
+  },
+  {
+   "a": "CDKN2A",
+   "b": "MAP2K3",
+   "t": "IncreaseAmount",
+   "belief": 0.472,
+   "n": 2,
+   "pmid": "36577484",
    "dir": "ba"
   },
   {
@@ -104258,6 +104531,15 @@
   },
   {
    "a": "CREBBP",
+   "b": "MAP2K4",
+   "t": "Acetylation",
+   "belief": 0.712,
+   "n": 14,
+   "pmid": "29248490",
+   "dir": "ab"
+  },
+  {
+   "a": "CREBBP",
    "b": "MAPT",
    "t": "Acetylation",
    "belief": 0.709,
@@ -104650,6 +104932,15 @@
    "belief": 0.472,
    "n": 2,
    "pmid": "23936817",
+   "dir": "ba"
+  },
+  {
+   "a": "CREM",
+   "b": "MAPK7",
+   "t": "Inhibition",
+   "belief": 0.489,
+   "n": 5,
+   "pmid": "28197922",
    "dir": "ba"
   },
   {
@@ -107255,6 +107546,15 @@
   },
   {
    "a": "CTNNB1",
+   "b": "MAP2K4",
+   "t": "Phosphorylation",
+   "belief": 0.576,
+   "n": 3,
+   "pmid": "20933213",
+   "dir": "ba"
+  },
+  {
+   "a": "CTNNB1",
    "b": "MAP3K14",
    "t": "Activation",
    "belief": 0.675,
@@ -107270,6 +107570,15 @@
    "n": 5,
    "pmid": "39122708",
    "dir": "ab"
+  },
+  {
+   "a": "CTNNB1",
+   "b": "MAP3K2",
+   "t": "Phosphorylation",
+   "belief": 0.827,
+   "n": 1,
+   "pmid": null,
+   "dir": "ba"
   },
   {
    "a": "CTNNB1",
@@ -117838,6 +118147,15 @@
    "dir": "ba"
   },
   {
+   "a": "EBAG9",
+   "b": "MIR892B",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "24398324",
+   "dir": "ba"
+  },
+  {
    "a": "EDA",
    "b": "IFNG",
    "t": "Activation",
@@ -118762,6 +119080,15 @@
    "belief": 0.527,
    "n": 2,
    "pmid": "27474410",
+   "dir": "ba"
+  },
+  {
+   "a": "ELF4",
+   "b": "MAP2K4",
+   "t": "Phosphorylation",
+   "belief": 0.552,
+   "n": 2,
+   "pmid": "17116751",
    "dir": "ba"
   },
   {
@@ -122726,6 +123053,15 @@
   },
   {
    "a": "F2R",
+   "b": "MAP2K3",
+   "t": "Activation",
+   "belief": 0.363,
+   "n": 2,
+   "pmid": "26391660",
+   "dir": "ab"
+  },
+  {
+   "a": "F2R",
    "b": "MAP7",
    "t": "Inhibition",
    "belief": 0.436,
@@ -122749,6 +123085,15 @@
    "belief": 0.532,
    "n": 1,
    "pmid": "35580729",
+   "dir": "ab"
+  },
+  {
+   "a": "F2R",
+   "b": "MAPK7",
+   "t": "Phosphorylation",
+   "belief": 0.594,
+   "n": 6,
+   "pmid": "30310081",
    "dir": "ab"
   },
   {
@@ -124472,6 +124817,15 @@
   },
   {
    "a": "FBLN1",
+   "b": "MIR892A",
+   "t": "Activation",
+   "belief": 0.453,
+   "n": 1,
+   "pmid": null,
+   "dir": "ba"
+  },
+  {
+   "a": "FBLN1",
    "b": "MIR892B",
    "t": "Activation",
    "belief": 0.453,
@@ -125538,6 +125892,15 @@
    "t": "DecreaseAmount",
    "belief": 0.63,
    "n": 1,
+   "pmid": null,
+   "dir": "ab"
+  },
+  {
+   "a": "FOXO4",
+   "b": "MAP3K3",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
    "pmid": null,
    "dir": "ab"
   },
@@ -126695,6 +127058,15 @@
   },
   {
    "a": "FUT2",
+   "b": "MAP2K4",
+   "t": "Activation",
+   "belief": 0.391,
+   "n": 7,
+   "pmid": "38652155",
+   "dir": "ba"
+  },
+  {
+   "a": "FUT2",
    "b": "MAPT",
    "t": "Activation",
    "belief": 0.376,
@@ -127241,6 +127613,15 @@
    "n": 1,
    "pmid": "14707117",
    "dir": "ab"
+  },
+  {
+   "a": "FZD6",
+   "b": "MIR891B",
+   "t": "DecreaseAmount",
+   "belief": 0.635,
+   "n": 4,
+   "pmid": "21572407",
+   "dir": "ba"
   },
   {
    "a": "G6PD",
@@ -136568,6 +136949,15 @@
   },
   {
    "a": "HTRA4",
+   "b": "MAP2K3",
+   "t": "Inhibition",
+   "belief": 0.441,
+   "n": 2,
+   "pmid": "37296580",
+   "dir": "ab"
+  },
+  {
+   "a": "HTRA4",
    "b": "MMP9",
    "t": "IncreaseAmount",
    "belief": 0.472,
@@ -136826,6 +137216,15 @@
    "n": 1,
    "pmid": "33930402",
    "dir": "ab"
+  },
+  {
+   "a": "IBA57",
+   "b": "MIR891B",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "23824327",
+   "dir": "ba"
   },
   {
    "a": "ID1",
@@ -137662,6 +138061,24 @@
    "belief": 0.414,
    "n": 9,
    "pmid": "9566696",
+   "dir": "ba"
+  },
+  {
+   "a": "IFNG",
+   "b": "MAP3K2",
+   "t": "Activation",
+   "belief": 0.372,
+   "n": 1,
+   "pmid": "21333552",
+   "dir": "ba"
+  },
+  {
+   "a": "IFNG",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.367,
+   "n": 2,
+   "pmid": "21471448",
    "dir": "ba"
   },
   {
@@ -139673,6 +140090,15 @@
   },
   {
    "a": "IGF1",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.753,
+   "n": 10,
+   "pmid": "22267842",
+   "dir": "ab"
+  },
+  {
+   "a": "IGF1",
    "b": "MAPT",
    "t": "Activation",
    "belief": 0.372,
@@ -140371,6 +140797,24 @@
    "belief": 0.482,
    "n": 1,
    "pmid": "34368131",
+   "dir": "ba"
+  },
+  {
+   "a": "IKBKB",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.669,
+   "n": 7,
+   "pmid": "14636585",
+   "dir": "ba"
+  },
+  {
+   "a": "IKBKB",
+   "b": "MAP3K3",
+   "t": "Phosphorylation",
+   "belief": 0.841,
+   "n": 13,
+   "pmid": "11937262",
    "dir": "ba"
   },
   {
@@ -141869,6 +142313,15 @@
   },
   {
    "a": "INS",
+   "b": "MAP2K4",
+   "t": "Activation",
+   "belief": 0.408,
+   "n": 3,
+   "pmid": "22552040",
+   "dir": "ab"
+  },
+  {
+   "a": "INS",
    "b": "MAP3K15",
    "t": "Activation",
    "belief": 0.372,
@@ -141910,6 +142363,24 @@
    "belief": 0.767,
    "n": 12,
    "pmid": "19574398",
+   "dir": "ab"
+  },
+  {
+   "a": "INS",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.415,
+   "n": 7,
+   "pmid": "28130202",
+   "dir": "ab"
+  },
+  {
+   "a": "INS",
+   "b": "MAPK7",
+   "t": "Phosphorylation",
+   "belief": 0.766,
+   "n": 26,
+   "pmid": "17275785",
    "dir": "ab"
   },
   {
@@ -145703,6 +146174,33 @@
   },
   {
    "a": "JUN",
+   "b": "MAP2K4",
+   "t": "Activation",
+   "belief": 0.826,
+   "n": 29,
+   "pmid": "7997269",
+   "dir": "ba"
+  },
+  {
+   "a": "JUN",
+   "b": "MAP2K4",
+   "t": "Inhibition",
+   "belief": 0.476,
+   "n": 3,
+   "pmid": "29072705",
+   "dir": "ba"
+  },
+  {
+   "a": "JUN",
+   "b": "MAP2K4",
+   "t": "Phosphorylation",
+   "belief": 0.851,
+   "n": 19,
+   "pmid": "22828509",
+   "dir": "ba"
+  },
+  {
+   "a": "JUN",
    "b": "MAP3K1",
    "t": "Activation",
    "belief": 0.808,
@@ -145766,6 +146264,24 @@
   },
   {
    "a": "JUN",
+   "b": "MAP3K2",
+   "t": "Activation",
+   "belief": 0.472,
+   "n": 3,
+   "pmid": "34931755",
+   "dir": "ba"
+  },
+  {
+   "a": "JUN",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.674,
+   "n": 7,
+   "pmid": "21955916",
+   "dir": "ba"
+  },
+  {
+   "a": "JUN",
    "b": "MAP7D1",
    "t": "DecreaseAmount",
    "belief": 0.631,
@@ -145807,6 +146323,24 @@
    "belief": 0.924,
    "n": 14,
    "pmid": "7935387",
+   "dir": "ba"
+  },
+  {
+   "a": "JUN",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.496,
+   "n": 10,
+   "pmid": "38785963",
+   "dir": "ba"
+  },
+  {
+   "a": "JUN",
+   "b": "MAPK7",
+   "t": "IncreaseAmount",
+   "belief": 0.512,
+   "n": 15,
+   "pmid": "16581779",
    "dir": "ba"
   },
   {
@@ -146860,6 +147394,15 @@
    "belief": 0.472,
    "n": 2,
    "pmid": "31715301",
+   "dir": "ba"
+  },
+  {
+   "a": "KATNAL1",
+   "b": "MIR892A",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
+   "pmid": "24906430",
    "dir": "ba"
   },
   {
@@ -149509,6 +150052,15 @@
    "dir": "ba"
   },
   {
+   "a": "KNSTRN",
+   "b": "MIR892A",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
+   "pmid": "27292025",
+   "dir": "ba"
+  },
+  {
    "a": "KPNB1",
    "b": "MCL1",
    "t": "Activation",
@@ -150011,6 +150563,15 @@
    "n": 10,
    "pmid": "16438946",
    "dir": "ab"
+  },
+  {
+   "a": "LEP",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.375,
+   "n": 5,
+   "pmid": "23630619",
+   "dir": "ba"
   },
   {
    "a": "LEP",
@@ -150977,6 +151538,15 @@
   },
   {
    "a": "LPA",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.414,
+   "n": 9,
+   "pmid": "20471472",
+   "dir": "ab"
+  },
+  {
+   "a": "LPA",
    "b": "MAPK1",
    "t": "Activation",
    "belief": 0.551,
@@ -151000,6 +151570,15 @@
    "belief": 0.609,
    "n": 12,
    "pmid": "10704947",
+   "dir": "ab"
+  },
+  {
+   "a": "LPA",
+   "b": "MAPK7",
+   "t": "Phosphorylation",
+   "belief": 0.617,
+   "n": 4,
+   "pmid": "18407464",
    "dir": "ab"
   },
   {
@@ -151496,6 +152075,51 @@
    "n": 1,
    "pmid": "31927507",
    "dir": "ab"
+  },
+  {
+   "a": "LRRK2",
+   "b": "MAP2K3",
+   "t": "Activation",
+   "belief": 0.566,
+   "n": 2,
+   "pmid": "20067578",
+   "dir": "ab"
+  },
+  {
+   "a": "LRRK2",
+   "b": "MAP2K3",
+   "t": "Phosphorylation",
+   "belief": 0.832,
+   "n": 10,
+   "pmid": "20067578",
+   "dir": "ab"
+  },
+  {
+   "a": "LRRK2",
+   "b": "MAP2K4",
+   "t": "Activation",
+   "belief": 0.366,
+   "n": 3,
+   "pmid": "20067578",
+   "dir": "ba"
+  },
+  {
+   "a": "LRRK2",
+   "b": "MAP2K4",
+   "t": "Phosphorylation",
+   "belief": 0.882,
+   "n": 7,
+   "pmid": "24868377",
+   "dir": "ab"
+  },
+  {
+   "a": "LRRK2",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.395,
+   "n": 4,
+   "pmid": "28202666",
+   "dir": "ba"
   },
   {
    "a": "LRRK2",
@@ -153127,6 +153751,267 @@
    "dir": "ba"
   },
   {
+   "a": "MAP2K3",
+   "b": "MAP2K4",
+   "t": "Activation",
+   "belief": 0.45,
+   "n": 10,
+   "pmid": "20149254",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP2K4",
+   "t": "Inhibition",
+   "belief": 0.566,
+   "n": 2,
+   "pmid": "25594179",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP2K4",
+   "t": "Phosphorylation",
+   "belief": 0.575,
+   "n": 4,
+   "pmid": "35593587",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP3K1",
+   "t": "Activation",
+   "belief": 0.368,
+   "n": 2,
+   "pmid": "9582321",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP3K1",
+   "t": "Phosphorylation",
+   "belief": 0.827,
+   "n": 2,
+   "pmid": "9639556",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP3K2",
+   "t": "Activation",
+   "belief": 0.723,
+   "n": 2,
+   "pmid": "9162092",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.875,
+   "n": 13,
+   "pmid": "9162092",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP3K3",
+   "t": "Phosphorylation",
+   "belief": 0.574,
+   "n": 2,
+   "pmid": "35593587",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.367,
+   "n": 2,
+   "pmid": "8621675",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "SIRT1",
+   "t": "Activation",
+   "belief": 0.367,
+   "n": 2,
+   "pmid": "26824501",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "SIRT1",
+   "t": "IncreaseAmount",
+   "belief": 0.485,
+   "n": 9,
+   "pmid": "26824501",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "SIRT1",
+   "t": "Phosphorylation",
+   "belief": 0.617,
+   "n": 4,
+   "pmid": "34900376",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "SRC",
+   "t": "Phosphorylation",
+   "belief": 0.552,
+   "n": 2,
+   "pmid": "23066441",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K1",
+   "t": "Activation",
+   "belief": 0.897,
+   "n": 40,
+   "pmid": "30922965",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K1",
+   "t": "Dephosphorylation",
+   "belief": 0.508,
+   "n": 3,
+   "pmid": "16427076",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K1",
+   "t": "Phosphorylation",
+   "belief": 0.945,
+   "n": 71,
+   "pmid": "11331298",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K2",
+   "t": "Activation",
+   "belief": 0.879,
+   "n": 16,
+   "pmid": "9162092",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K2",
+   "t": "Phosphorylation",
+   "belief": 0.843,
+   "n": 5,
+   "pmid": "27096002",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.819,
+   "n": 13,
+   "pmid": "25043814",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K3",
+   "t": "Phosphorylation",
+   "belief": 0.629,
+   "n": 3,
+   "pmid": "17214902",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "PTEN",
+   "t": "DecreaseAmount",
+   "belief": 0.804,
+   "n": 5,
+   "pmid": "17158870",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "PTEN",
+   "t": "Inhibition",
+   "belief": 0.476,
+   "n": 3,
+   "pmid": "23379765",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "PTEN",
+   "t": "Phosphorylation",
+   "belief": 0.552,
+   "n": 2,
+   "pmid": "12901945",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "RHOA",
+   "t": "Activation",
+   "belief": 0.376,
+   "n": 4,
+   "pmid": "15492006",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "SGK1",
+   "t": "Inhibition",
+   "belief": 0.691,
+   "n": 7,
+   "pmid": "17568772",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "SGK1",
+   "t": "Phosphorylation",
+   "belief": 0.795,
+   "n": 5,
+   "pmid": "26869290",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "SRC",
+   "t": "Activation",
+   "belief": 0.414,
+   "n": 2,
+   "pmid": "19628035",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K5",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.854,
+   "n": 38,
+   "pmid": "35748027",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP2K5",
+   "b": "MAP3K3",
+   "t": "Phosphorylation",
+   "belief": 0.877,
+   "n": 13,
+   "pmid": "12912994",
+   "dir": "ba"
+  },
+  {
    "a": "MAP3K1",
    "b": "MAP3K14",
    "t": "Activation",
@@ -153142,6 +154027,15 @@
    "belief": 0.372,
    "n": 1,
    "pmid": "40006791",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K1",
+   "b": "MAP3K2",
+   "t": "Inhibition",
+   "belief": 0.441,
+   "n": 2,
+   "pmid": "38069316",
    "dir": "ab"
   },
   {
@@ -153565,6 +154459,258 @@
    "belief": 0.372,
    "n": 1,
    "pmid": "37019112",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "MAP3K3",
+   "t": "Activation",
+   "belief": 0.366,
+   "n": 3,
+   "pmid": "37286768",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "MAP3K3",
+   "t": "Phosphorylation",
+   "belief": 0.557,
+   "n": 2,
+   "pmid": "26056008",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.844,
+   "n": 45,
+   "pmid": "11073940",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "MAPK7",
+   "t": "Inhibition",
+   "belief": 0.599,
+   "n": 4,
+   "pmid": "27725227",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "MAPK7",
+   "t": "Phosphorylation",
+   "belief": 0.552,
+   "n": 2,
+   "pmid": "24491810",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "SET",
+   "t": "Methylation",
+   "belief": 0.449,
+   "n": 1,
+   "pmid": "37976356",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "SRC",
+   "t": "Activation",
+   "belief": 0.552,
+   "n": 4,
+   "pmid": "12640115",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "SRC",
+   "t": "Phosphorylation",
+   "belief": 0.878,
+   "n": 3,
+   "pmid": "20830310",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "STUB1",
+   "t": "Activation",
+   "belief": 0.367,
+   "n": 2,
+   "pmid": "23902637",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAP3K7",
+   "t": "Activation",
+   "belief": 0.584,
+   "n": 3,
+   "pmid": "22307082",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAP3K7",
+   "t": "Dephosphorylation",
+   "belief": 0.492,
+   "n": 2,
+   "pmid": "18206350",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAP3K7",
+   "t": "Inhibition",
+   "belief": 0.441,
+   "n": 2,
+   "pmid": "27671672",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAP3K7",
+   "t": "Phosphorylation",
+   "belief": 0.751,
+   "n": 4,
+   "pmid": "18206350",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAPK7",
+   "t": "Activation",
+   "belief": 0.829,
+   "n": 20,
+   "pmid": "15939336",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAPK7",
+   "t": "Inhibition",
+   "belief": 0.63,
+   "n": 3,
+   "pmid": "12912994",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAPK7",
+   "t": "Phosphorylation",
+   "belief": 0.552,
+   "n": 2,
+   "pmid": "20633555",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAPK8",
+   "t": "Activation",
+   "belief": 0.771,
+   "n": 6,
+   "pmid": "9162092",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MIR892B",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "27418678",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MTOR",
+   "t": "Activation",
+   "belief": 0.375,
+   "n": 5,
+   "pmid": "36995941",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "PPP2CA",
+   "t": "Inhibition",
+   "belief": 0.536,
+   "n": 3,
+   "pmid": "20448038",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "PRKACA",
+   "t": "Phosphorylation",
+   "belief": 0.681,
+   "n": 3,
+   "pmid": "19651622",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "RHOA",
+   "t": "Activation",
+   "belief": 0.367,
+   "n": 2,
+   "pmid": "27027284",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "RHOA",
+   "t": "Inhibition",
+   "belief": 0.436,
+   "n": 1,
+   "pmid": "26235885",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "SGK1",
+   "t": "Inhibition",
+   "belief": 0.516,
+   "n": 5,
+   "pmid": "12392720",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "SGK1",
+   "t": "Phosphorylation",
+   "belief": 0.814,
+   "n": 4,
+   "pmid": "12761204",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "TLR8",
+   "t": "Activation",
+   "belief": 0.363,
+   "n": 2,
+   "pmid": "16737960",
+   "dir": "ba"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "TRAF6",
+   "t": "Activation",
+   "belief": 0.363,
+   "n": 2,
+   "pmid": "26968890",
+   "dir": "ab"
+  },
+  {
+   "a": "MAP3K7",
+   "b": "MIR892B",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "26747895",
    "dir": "ba"
   },
   {
@@ -154594,6 +155740,96 @@
    "dir": "ab"
   },
   {
+   "a": "MAPK7",
+   "b": "MMP9",
+   "t": "IncreaseAmount",
+   "belief": 0.506,
+   "n": 4,
+   "pmid": "30901834",
+   "dir": "ab"
+  },
+  {
+   "a": "MAPK7",
+   "b": "RPS6KA3",
+   "t": "Activation",
+   "belief": 0.832,
+   "n": 13,
+   "pmid": "17452529",
+   "dir": "ab"
+  },
+  {
+   "a": "MAPK7",
+   "b": "RPS6KA3",
+   "t": "Phosphorylation",
+   "belief": 0.613,
+   "n": 5,
+   "pmid": "17452529",
+   "dir": "ab"
+  },
+  {
+   "a": "MAPK7",
+   "b": "SGK1",
+   "t": "Activation",
+   "belief": 0.542,
+   "n": 4,
+   "pmid": "11254654",
+   "dir": "ab"
+  },
+  {
+   "a": "MAPK7",
+   "b": "SGK1",
+   "t": "Phosphorylation",
+   "belief": 0.791,
+   "n": 6,
+   "pmid": "18691976",
+   "dir": "ab"
+  },
+  {
+   "a": "MAPK7",
+   "b": "SRC",
+   "t": "Activation",
+   "belief": 0.899,
+   "n": 32,
+   "pmid": "9252345",
+   "dir": "ba"
+  },
+  {
+   "a": "MAPK7",
+   "b": "SRC",
+   "t": "Phosphorylation",
+   "belief": 0.64,
+   "n": 5,
+   "pmid": "28387310",
+   "dir": "ba"
+  },
+  {
+   "a": "MAPK7",
+   "b": "STAT3",
+   "t": "Phosphorylation",
+   "belief": 0.602,
+   "n": 7,
+   "pmid": "36968222",
+   "dir": "ab"
+  },
+  {
+   "a": "MAPK7",
+   "b": "STUB1",
+   "t": "Activation",
+   "belief": 0.375,
+   "n": 5,
+   "pmid": "22267842",
+   "dir": "ab"
+  },
+  {
+   "a": "MAPK7",
+   "b": "STUB1",
+   "t": "Phosphorylation",
+   "belief": 0.575,
+   "n": 4,
+   "pmid": "29367604",
+   "dir": "ab"
+  },
+  {
    "a": "MAPK8",
    "b": "MAPK8IP1",
    "t": "Activation",
@@ -154708,6 +155944,15 @@
    "belief": 0.631,
    "n": 2,
    "pmid": "23622248",
+   "dir": "ba"
+  },
+  {
+   "a": "MAPK8",
+   "b": "MIR892B",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
+   "pmid": "21572407",
    "dir": "ba"
   },
   {
@@ -158024,6 +159269,15 @@
   },
   {
    "a": "MCL1",
+   "b": "MIR892B",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "20829195",
+   "dir": "ba"
+  },
+  {
+   "a": "MCL1",
    "b": "MNDA",
    "t": "Activation",
    "belief": 0.376,
@@ -161075,6 +162329,42 @@
   },
   {
    "a": "MIR891B",
+   "b": "MTX3",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "23824327",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR891B",
+   "b": "PKHD1",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "19536157",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR891B",
+   "b": "PSMA1",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "23592263",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR891B",
+   "b": "TCF7L2",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "21572407",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR891B",
    "b": "TLR8",
    "t": "DecreaseAmount",
    "belief": 0.63,
@@ -161101,6 +162391,24 @@
    "dir": "ab"
   },
   {
+   "a": "MIR892A",
+   "b": "PLAGL2",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
+   "pmid": "27292025",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR892A",
+   "b": "RBPJ",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
+   "pmid": "27418678",
+   "dir": "ab"
+  },
+  {
    "a": "MIR892B",
    "b": "MMP9",
    "t": "DecreaseAmount",
@@ -161111,11 +162419,56 @@
   },
   {
    "a": "MIR892B",
+   "b": "MSANTD2",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "24398324",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR892B",
+   "b": "PMAIP1",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "20371350",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR892B",
    "b": "TAB3",
    "t": "DecreaseAmount",
    "belief": 0.63,
    "n": 1,
    "pmid": "26747895",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR892B",
+   "b": "TCF7L2",
+   "t": "DecreaseAmount",
+   "belief": 0.631,
+   "n": 2,
+   "pmid": "21572407",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR892B",
+   "b": "YY1",
+   "t": "DecreaseAmount",
+   "belief": 0.63,
+   "n": 1,
+   "pmid": "22012620",
+   "dir": "ab"
+  },
+  {
+   "a": "MIR892B",
+   "b": "ZMAT3",
+   "t": "DecreaseAmount",
+   "belief": 0.635,
+   "n": 4,
+   "pmid": "20371350",
    "dir": "ab"
   },
   {
@@ -195751,6 +197104,22 @@
   },
   {
    "a": "AKT1",
+   "b": "MAP2K3",
+   "t": "Complex",
+   "belief": 0.767,
+   "n": 3,
+   "pmid": "29849900"
+  },
+  {
+   "a": "AKT1",
+   "b": "MAP2K4",
+   "t": "Complex",
+   "belief": 0.95,
+   "n": 27,
+   "pmid": "15998799"
+  },
+  {
+   "a": "AKT1",
    "b": "MAPK1",
    "t": "Complex",
    "belief": 0.687,
@@ -216110,6 +217479,14 @@
    "pmid": "39822017"
   },
   {
+   "a": "CCNE1",
+   "b": "CDK2",
+   "t": "Complex",
+   "belief": 0.913,
+   "n": 379,
+   "pmid": "38293178"
+  },
+  {
    "a": "CCRL2",
    "b": "CXCR2",
    "t": "Complex",
@@ -224572,6 +225949,14 @@
    "belief": 0.426,
    "n": 1,
    "pmid": "17919911"
+  },
+  {
+   "a": "CTNNB1",
+   "b": "MAP3K2",
+   "t": "Complex",
+   "belief": 0.822,
+   "n": 4,
+   "pmid": "26884171"
   },
   {
    "a": "CTNNB1",
@@ -243127,11 +244512,27 @@
   },
   {
    "a": "FLNA",
+   "b": "MAP2K4",
+   "t": "Complex",
+   "belief": 0.878,
+   "n": 13,
+   "pmid": "10556087"
+  },
+  {
+   "a": "FLNA",
    "b": "MAP3K14",
    "t": "Complex",
    "belief": 0.866,
    "n": 13,
    "pmid": "21277899"
+  },
+  {
+   "a": "FLNA",
+   "b": "MAP3K2",
+   "t": "Complex",
+   "belief": 0.83,
+   "n": 1,
+   "pmid": "30021884"
   },
   {
    "a": "FLNA",
@@ -243852,6 +245253,14 @@
    "belief": 0.424,
    "n": 2,
    "pmid": "29378630"
+  },
+  {
+   "a": "FUT2",
+   "b": "MAP2K4",
+   "t": "Complex",
+   "belief": 0.409,
+   "n": 4,
+   "pmid": "38877454"
   },
   {
    "a": "FUT2",
@@ -256206,6 +257615,14 @@
    "pmid": "30569039"
   },
   {
+   "a": "IKBKB",
+   "b": "MAP3K3",
+   "t": "Complex",
+   "belief": 0.684,
+   "n": 1,
+   "pmid": "11429546"
+  },
+  {
    "a": "IKBKG",
    "b": "IRAK1",
    "t": "Complex",
@@ -258540,6 +259957,14 @@
    "belief": 0.407,
    "n": 4,
    "pmid": "19636373"
+  },
+  {
+   "a": "JUN",
+   "b": "MAP2K4",
+   "t": "Complex",
+   "belief": 0.767,
+   "n": 3,
+   "pmid": "31594754"
   },
   {
    "a": "JUN",
@@ -264047,6 +265472,14 @@
   },
   {
    "a": "LRRK2",
+   "b": "MAP2K3",
+   "t": "Complex",
+   "belief": 0.938,
+   "n": 19,
+   "pmid": "19302196"
+  },
+  {
+   "a": "LRRK2",
    "b": "MAPK8IP1",
    "t": "Complex",
    "belief": 0.646,
@@ -266414,12 +267847,100 @@
    "pmid": "25483588"
   },
   {
+   "a": "MAP2K3",
+   "b": "MAP3K1",
+   "t": "Complex",
+   "belief": 0.424,
+   "n": 2,
+   "pmid": "15191537"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAP3K3",
+   "t": "Complex",
+   "belief": 0.457,
+   "n": 2,
+   "pmid": "14634666"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "MAPK7",
+   "t": "Complex",
+   "belief": 0.411,
+   "n": 2,
+   "pmid": "30671680"
+  },
+  {
+   "a": "MAP2K3",
+   "b": "STAT3",
+   "t": "Complex",
+   "belief": 0.732,
+   "n": 6,
+   "pmid": "33660414"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K1",
+   "t": "Complex",
+   "belief": 0.927,
+   "n": 58,
+   "pmid": "15299005"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K2",
+   "t": "Complex",
+   "belief": 0.899,
+   "n": 5,
+   "pmid": "17906693"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "MAP3K3",
+   "t": "Complex",
+   "belief": 0.798,
+   "n": 4,
+   "pmid": "25043814"
+  },
+  {
+   "a": "MAP2K4",
+   "b": "SET",
+   "t": "Complex",
+   "belief": 0.42,
+   "n": 5,
+   "pmid": "38013079"
+  },
+  {
+   "a": "MAP2K5",
+   "b": "MAP3K3",
+   "t": "Complex",
+   "belief": 0.905,
+   "n": 31,
+   "pmid": "19903815"
+  },
+  {
    "a": "MAP3K1",
    "b": "MAP3K14",
    "t": "Complex",
    "belief": 0.636,
    "n": 8,
    "pmid": "9135144"
+  },
+  {
+   "a": "MAP3K1",
+   "b": "MAP3K2",
+   "t": "Complex",
+   "belief": 0.426,
+   "n": 1,
+   "pmid": "33793048"
+  },
+  {
+   "a": "MAP3K1",
+   "b": "MAP3K3",
+   "t": "Complex",
+   "belief": 0.426,
+   "n": 1,
+   "pmid": "33793048"
   },
   {
    "a": "MAP3K1",
@@ -266556,6 +268077,86 @@
    "belief": 0.833,
    "n": 2,
    "pmid": "33961781"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "MAP3K3",
+   "t": "Complex",
+   "belief": 0.754,
+   "n": 10,
+   "pmid": "24975362"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "MAPK7",
+   "t": "Complex",
+   "belief": 0.409,
+   "n": 4,
+   "pmid": "16507987"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "SRC",
+   "t": "Complex",
+   "belief": 0.426,
+   "n": 1,
+   "pmid": "24847879"
+  },
+  {
+   "a": "MAP3K2",
+   "b": "STUB1",
+   "t": "Complex",
+   "belief": 0.822,
+   "n": 3,
+   "pmid": "20588253"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAP3K7",
+   "t": "Complex",
+   "belief": 0.937,
+   "n": 27,
+   "pmid": "18206350"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MAPK7",
+   "t": "Complex",
+   "belief": 0.525,
+   "n": 20,
+   "pmid": "30831195"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MARK2",
+   "t": "Complex",
+   "belief": 0.942,
+   "n": 2,
+   "pmid": "14743216"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "MTOR",
+   "t": "Complex",
+   "belief": 0.776,
+   "n": 2,
+   "pmid": "36995941"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "PRKACA",
+   "t": "Complex",
+   "belief": 0.942,
+   "n": 2,
+   "pmid": "25241761"
+  },
+  {
+   "a": "MAP3K3",
+   "b": "TRAF6",
+   "t": "Complex",
+   "belief": 0.883,
+   "n": 15,
+   "pmid": "15939336"
   },
   {
    "a": "MAP7",
@@ -267244,6 +268845,30 @@
    "belief": 0.83,
    "n": 1,
    "pmid": "26496610"
+  },
+  {
+   "a": "MAPK7",
+   "b": "RPS6KA3",
+   "t": "Complex",
+   "belief": 0.762,
+   "n": 7,
+   "pmid": "16626623"
+  },
+  {
+   "a": "MAPK7",
+   "b": "SGK1",
+   "t": "Complex",
+   "belief": 0.939,
+   "n": 6,
+   "pmid": "11254654"
+  },
+  {
+   "a": "MAPK7",
+   "b": "STUB1",
+   "t": "Complex",
+   "belief": 0.721,
+   "n": 32,
+   "pmid": "41226293"
   },
   {
    "a": "MAPK8",

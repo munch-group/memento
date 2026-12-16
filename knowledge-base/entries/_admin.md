@@ -1,8 +1,4 @@
-# Exams
-- RejsUd
-
 # PhD committee
-- Final recommendation for Nikolaj Catois Straarup
 
 # Conferences
 - Hotel and flight for Edinburgh

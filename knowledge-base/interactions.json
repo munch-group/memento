@@ -34319,18 +34319,6 @@
     "gene-set"
    ]
   },
-  "CDH1": {
-   "hgnc": null,
-   "chrom": "16",
-   "start": null,
-   "end": null,
-   "cards": [
-    "msoa7snwv9ow"
-   ],
-   "groups": [
-    "gene-set"
-   ]
-  },
   "CDK5": {
    "hgnc": "1774",
    "chrom": "7",
@@ -95681,24 +95669,6 @@
    "n": 1,
    "pmid": "28420430",
    "dir": "ab"
-  },
-  {
-   "a": "CDH1",
-   "b": "CDK2",
-   "t": "Inhibition",
-   "belief": 0.714,
-   "n": 17,
-   "pmid": "17664332",
-   "dir": "ba"
-  },
-  {
-   "a": "CDH1",
-   "b": "CDK2",
-   "t": "Phosphorylation",
-   "belief": 0.815,
-   "n": 44,
-   "pmid": "28122958",
-   "dir": "ba"
   },
   {
    "a": "CDH23",

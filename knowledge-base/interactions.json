@@ -34319,18 +34319,6 @@
     "gene-set"
    ]
   },
-  "CDH1": {
-   "hgnc": null,
-   "chrom": "16",
-   "start": null,
-   "end": null,
-   "cards": [
-    "msoa7snwv9ow"
-   ],
-   "groups": [
-    "gene-set"
-   ]
-  },
   "CDK5": {
    "hgnc": "1774",
    "chrom": "7",

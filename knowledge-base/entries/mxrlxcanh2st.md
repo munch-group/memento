@@ -6,6 +6,9 @@
 # Laura
 - [x] Tshirt med Jaws
 - [x] Sminke
+- [ ] Krus (black lagoon, dracula, etc)
+- [ ] Plakat med JoJo
+- [ ] Andre plakater, merch..
 - [ ] Airpods
 
 ---

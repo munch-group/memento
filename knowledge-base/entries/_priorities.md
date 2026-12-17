@@ -3,6 +3,7 @@
 
 ## Week
 - Continue migrating repos to the copier setup (there is a "continue-prompt" in ~/Dmunch-group-library/CLAUDE.md)
+- Plan for reading papers and recalling them with permalinks to readcube
 - Feedback for mandatory assignments and announcement about it
 - Check up on Erik's paper
 - Plan/tidy in Memento
@@ -16,6 +17,7 @@
 - Finish [[mu2ewecoa8tg|Overview / Tidy plan]] 
 
 ## Month
+- Add posts about walls, crossref to blog
 - Kaffemøde med Laura Thøgersen (phd stud)
 - Funding wrap-up incl. UKbiobank and publication charges for Meritxell's paper
 - Poster for Edinburgh

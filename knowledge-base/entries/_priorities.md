@@ -1,5 +1,6 @@
 ## Today
 - Shannon's papers  [[mui1eaefsta4|Shannon plan]]
+- change pixi bump/release tasks like in walls
 
 ## Week
 - Continue migrating repos to the copier setup (there is a "continue-prompt" in ~/Dmunch-group-library/CLAUDE.md)

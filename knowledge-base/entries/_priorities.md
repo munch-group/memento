@@ -3,6 +3,7 @@
 - change pixi bump/release tasks like in walls
 
 ## Week
+- Baboon plans and questions in shared doc
 - Continue migrating repos to the copier setup (there is a "continue-prompt" in ~/Dmunch-group-library/CLAUDE.md)
 - Plan for reading papers and recalling them with permalinks to readcube
 - Feedback for mandatory assignments and announcement about it

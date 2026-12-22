@@ -1,4 +1,5 @@
 ## Today
+- Add these hosts to the Claude default set:  code.claude.com,  mcp-proxy.anthropic.com, http-intake.logs.us5.datadoghq.com
 - Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 - change pixi bump/release tasks like in walls
 

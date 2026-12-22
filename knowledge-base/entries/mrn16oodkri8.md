@@ -1,4 +1,10 @@
 
+Consortium [shared google drive folder](https://drive.google.com/drive/folders/1aQdW6auTOhieP25w2-PBiZuoQ5ANPLKV?usp=sharing)
+
+Shared analysis plans [Google Doc](https://docs.google.com/document/d/1mtSmxXPibLSJpTVA307XSNZrkJ-63SD8a9bPT50Mk30/edit?tab=t.0)
+
+Master ID spreadsheet: [download link](https://drive.google.com/uc?export=download&id=13ebhuPvrlFHMVDTwSxU57KVcr_fOWqDf)
+
 # Analyses
 - itrails
 - RFmix

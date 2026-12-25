@@ -6,6 +6,8 @@
 ## Week
 - Baboon plans and questions in shared doc
 - https://www.1password.dev/
+- https://pyodide.org/en/stable/usage/loading-packages.html
+- https://r-wasm.github.io/quarto-live/
 - https://machow.github.io/quartodoc/get-started/overview.html
 - Continue migrating repos to the copier setup (there is a "continue-prompt" in ~/Dmunch-group-library/CLAUDE.md)
 - Plan for reading papers and recalling them with permalinks to readcube

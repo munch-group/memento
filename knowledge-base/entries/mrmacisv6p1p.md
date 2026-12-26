@@ -127,6 +127,8 @@ def find_start_positions(seq):
 ```
 
 ## For next year / last part
+- https://pyodide.org/en/stable/usage/loading-packages.html
+- https://r-wasm.github.io/quarto-live/
 - More practical bioinformatics (Blast, alignment, clustering), Less Neural Networks and theory (maybe skip NN all together).
 - Add back bioinformatics exercises to TØ. Include exercises on theory (to align with exam).
 - Limit turtle exercises to for loops and maybe functions.

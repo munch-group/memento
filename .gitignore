@@ -223,3 +223,4 @@ memory/
 .titles-cache/
 
 .DS_Store
+*.swp

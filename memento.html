@@ -765,8 +765,8 @@ a { color: inherit; }
 .pop-act:hover { color: var(--text); }
 /* The checkbox is out of flow: it is taller than the text, and in flow it would push this label off
    the baseline it shares with Rename and Remove. */
-.pop-check { position: relative; padding-left: 17px; accent-color: var(--accent); }
-.pop-check input { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin: -6px 0 0; cursor: pointer; }
+.pop-check { position: relative; padding-right: 17px; accent-color: var(--accent); }
+.pop-check input { position: absolute; right: 0; top: 50%; width: 12px; height: 12px; margin: -6px 0 0; cursor: pointer; }
 .pop-act.del:hover { color: var(--danger-strong); }
 .pop-arrow { position: absolute; top: 100%; left: 15px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid var(--surface); }
 /* Card mode: the tooltip IS a card, so it brings its own background, border and shadow — the dark
@@ -1105,7 +1105,7 @@ const GH_ENTRIES_PATH = GH_KB_PATH + '/entries';
 const GH_BRANCH = 'main';
 // Shown in the sidebar. iOS caches this file hard, so without a visible stamp there is no way to
 // tell whether a device is running the build you just pushed. Bump it on every meaningful change.
-const APP_BUILD = '2026-12-27.1';
+const APP_BUILD = '2026-12-27.2';
 let _mdFailed = null;   // md() sets this when the markdown/math engines are missing or throw
 let items = [];
 // Type and Tag are multi-select facets: each chip toggles on and off on its own, and selecting
@@ -2812,9 +2812,9 @@ function tlShowPop(eid, sid){
       <div class="pop-t">${esc(s.title || cardSortLabel(e) || 'Untitled')}</div>
       <div class="pop-r">${esc(tlSpanLabel(s))}${readOnly && s.completed ? ' · ✓ Completed' : ''}</div>
       ${readOnly ? '' : `<div class="pop-acts">
-        <label class="pop-act pop-check"><input type="checkbox"${s.completed ? ' checked' : ''} onchange="tlSetBarCompleted('${eid}','${sid}',this.checked)">Completed</label>
         <span class="pop-act" onclick="tlRenameBar(event,'${eid}','${sid}')">Rename</span>
         <span class="pop-act del" onclick="tlRemoveBar(event,'${eid}','${sid}')">Remove</span>
+        <label class="pop-act pop-check">Completed<input type="checkbox"${s.completed ? ' checked' : ''} onchange="tlSetBarCompleted('${eid}','${sid}',this.checked)"></label>
       </div>`}`, bar.getBoundingClientRect());
 }
 function tlPinBar(eid, sid){

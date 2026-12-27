@@ -918,6 +918,7 @@ console.log('\nA bar can be ticked off as completed from its tooltip');
 
   api.tlShowPop('a', 's1');
   eq(/type="checkbox" onchange/.test(pop().innerHTML), true, 'the tooltip has an unticked checkbox');
+  eq(/>Rename<[\s\S]*>Remove<[\s\S]*>Completed<input/.test(pop().innerHTML), true, '...last in the row, with the box after the word');
   eq(/tl-bar done/.test(html()), false, '...and no bar is drawn completed');
   eq(/drive/.test(pop().innerHTML), false, '...and the card\'s tags are not repeated in it');
 

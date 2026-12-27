@@ -906,5 +906,50 @@ console.log('\nExpanding a panel card to full width still comes back to the lane
   eq(api.tlCardId, 'a', '...with the panel still open where you left it');
 }
 
+console.log('\nA bar can be ticked off as completed from its tooltip');
+{
+  const { api, sandbox, el } = setup([note('a', 'Paper', { tags: ['drive'], schedule: sched(
+    bar('s1', '2026-07-15', '2026-07-17', 'draft'), bar('s2', '2026-07-20', '2026-07-22')) })]);
+  api.setView('timeline');
+  const html = () => el('timeline-view').innerHTML;
+  const pop = () => sandbox.document.getElementById('app-pop');
+  const subs = () => api.tlSubs(api.items[0]);
+  const saved = () => JSON.parse(api.queue.get('knowledge-base/entries/a.json').text).schedule.subtasks;
+
+  api.tlShowPop('a', 's1');
+  eq(/type="checkbox" onchange/.test(pop().innerHTML), true, 'the tooltip has an unticked checkbox');
+  eq(/tl-bar done/.test(html()), false, '...and no bar is drawn completed');
+  eq(/drive/.test(pop().innerHTML), false, '...and the card\'s tags are not repeated in it');
+
+  await api.tlSetBarCompleted('a', 's1', true);
+  eq(subs().map(s => s.completed), [true, undefined], 'ticking completes that bar only');
+  eq(saved()[0].completed, true, '...and is saved');
+  eq(/class="tl-bar done" data-eid="a" data-sid="s1"/.test(html()), true, '...and the bar loses its outline');
+  eq(/✓/.test(html()), false, '...with no tick mark added to its label');
+  eq((html().match(/tl-bar done/g) || []).length, 1, '...while the other bar is untouched');
+  eq(pop().style.display, 'block', 'the tooltip stays open');
+  eq(/type="checkbox" checked/.test(pop().innerHTML), true, '...with the box ticked');
+  api.tlScroll();   // the browser fires this a frame after the render restores scrollLeft
+  eq(pop().style.display, 'block', '...even through the scroll event the re-render causes');
+  el('tl-lanes').scrollLeft += 50;
+  api.tlScroll();
+  eq(pop().style.display, 'none', '...while a real scroll still hides it');
+
+  api.tlPinBar('a', 's1');
+  await api.tlSetBarCompleted('a', 's1', false);
+  eq('completed' in subs()[0], false, 'unticking removes the property');
+  eq('completed' in saved()[0], false, '...from the saved file too');
+  eq(/tl-bar done/.test(html()), false, '...and the bar is back to normal');
+  eq(api.popPinned, true, 'a tooltip pinned by a tap stays pinned');
+
+  await api.tlSetBarCompleted('a', 's1', true);
+  api.readOnly = true;
+  await api.tlSetBarCompleted('a', 's1', false);
+  eq(subs()[0].completed, true, 'read-only: it cannot be changed');
+  api.tlShowPop('a', 's1');
+  eq(/checkbox/.test(pop().innerHTML), false, '...there is no checkbox');
+  eq(/✓ Completed/.test(pop().innerHTML), true, '...but the status is shown');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

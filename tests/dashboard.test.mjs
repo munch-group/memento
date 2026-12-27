@@ -199,6 +199,13 @@ console.log('\nA card whose timeline bar spans today leads the dashboard, then d
 
   eq(api.scheduleOverlapsToday(api.items.find(i => i.id === 'inprog')), true, 'a freshly seeded bar spans today');
   eq(api.scheduleOverlapsToday(api.items.find(i => i.id === 'pin')), false, 'a plain pinned card carries no bar');
+  const done = note('done', 'Completed bar', { schedule: { subtasks: [{ id: 's1', title: '', start: T, end: at(2), completed: true }] } });
+  eq(api.scheduleOverlapsToday(done), false, 'a completed bar no longer counts as in progress');
+  eq(api.dashAttention(done), false, '...so it does not put its card on the dashboard');
+  eq(api.dashAttention({ ...done, pinned: true }), true, '...unless the card is pinned');
+  eq(api.dashAttention({ ...done, due: at(3) }), true, '...or due soon');
+  done.schedule.subtasks.push({ id: 's2', title: '', start: T, end: T });
+  eq(api.dashAttention(done), true, '...or has another, unfinished bar today');
 
   const list = sandbox.document.getElementById('item-list');
   list.offsetWidth = 450;   // force a single column so the resulting order is unambiguous

@@ -85,10 +85,10 @@ html[data-theme="dark"] {
   --pop-text: #9D9D9D;
   --nat-promote: #3FB950; --nat-suppress: #F85149; --nat-modify: #3794FF; --nat-bind: #8B8B8B; --nat-bind-lab: #8B8B8B;
   --web: #333333; --web-band: #C8C8C8; --mono-border: #454545;
-  /* The weekday field is lighter than every gridline, as in light mode, so the lines read as darker
-     seams; weekends (--bg2) stay darkest. Bars sit a step above the field. */
-  --tl-weekday: #2B2B2B; --tl-grid-mid: #1C1C1C;
-  --tl-line: #232323; --tl-grid-faint: #262626; --tl-grid-strong: #141414; --tl-dot: #6E7681;
+  /* The weekday field is the surface colour, the same as the date header, as in light mode. It is
+     lighter than every gridline, so the lines read as darker seams. Bars sit a step above it. */
+  --tl-weekday: var(--surface); --tl-grid-mid: #161616;
+  --tl-line: #1D1D1D; --tl-grid-faint: #202020; --tl-grid-strong: #0E0E0E; --tl-dot: #6E7681;
   --tl-bar: #383838; --tl-bar-text: #CCCCCC; --tl-due: #9D9D9D;
 }
 /* Card-type colours, lifted for a dark background (VS Code's token palette). github follows the accent. */
@@ -739,6 +739,9 @@ a { color: inherit; }
 .tl-bar { position: absolute; top: 7px; height: 26px; background: var(--tl-bar); border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(var(--accent-rgb),0.55); display: flex; align-items: center; padding: 0 10px; cursor: grab; touch-action: none; }
 .tl-bar-label { font-size: 12px; color: var(--tl-bar-text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .tl-bar-label.untitled { font-family: var(--mono); color: var(--text3); }
+/* A completed bar: no accent outline, muted text. */
+.tl-bar.done { box-shadow: none; }
+.tl-bar.done .tl-bar-label { color: var(--text2); }
 .tl-grab { position: absolute; top: 0; height: 100%; width: 9px; cursor: ew-resize; touch-action: none; }
 .tl-grab.l { left: 0; border-radius: 6px 0 0 6px; }
 .tl-grab.r { right: 0; border-radius: 0 6px 6px 0; }
@@ -757,11 +760,13 @@ a { color: inherit; }
 .pop { position: relative; background: var(--surface); color: var(--text); padding: 9px 12px; border-radius: 10px; box-shadow: 0 4px 20px rgba(20,20,19,0.22); white-space: nowrap; }
 .pop-t { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
 .pop-r { font-family: var(--mono); font-size: 10px; color: var(--pop-text); }
-.pop-tags { display: flex; gap: 4px; margin-top: 7px; flex-wrap: wrap; max-width: 320px; }
-.pop-tag { font-family: var(--mono); font-size: 10px; background: rgba(var(--ink-rgb),0.10); color: var(--text2); padding: 2px 6px; border-radius: 3px; }
 .pop-acts { display: flex; gap: 12px; margin-top: 8px; font-family: var(--mono); font-size: 10px; }
 .pop-act { cursor: pointer; color: var(--pop-text); }
 .pop-act:hover { color: var(--text); }
+/* The checkbox is out of flow: it is taller than the text, and in flow it would push this label off
+   the baseline it shares with Rename and Remove. */
+.pop-check { position: relative; padding-left: 17px; accent-color: var(--accent); }
+.pop-check input { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin: -6px 0 0; cursor: pointer; }
 .pop-act.del:hover { color: var(--danger-strong); }
 .pop-arrow { position: absolute; top: 100%; left: 15px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid var(--surface); }
 /* Card mode: the tooltip IS a card, so it brings its own background, border and shadow — the dark
@@ -1100,7 +1105,7 @@ const GH_ENTRIES_PATH = GH_KB_PATH + '/entries';
 const GH_BRANCH = 'main';
 // Shown in the sidebar. iOS caches this file hard, so without a visible stamp there is no way to
 // tell whether a device is running the build you just pushed. Bump it on every meaningful change.
-const APP_BUILD = '2026-12-07.1';
+const APP_BUILD = '2026-12-27.1';
 let _mdFailed = null;   // md() sets this when the markdown/math engines are missing or throw
 let items = [];
 // Type and Tag are multi-select facets: each chip toggles on and off on its own, and selecting
@@ -2181,10 +2186,11 @@ function renderLinkBanner() {
 // Due inside the next two weeks — the test the dashboard uses to decide a card needs attention.
 // Overdue counts (its date is behind today, which is less than two weeks ahead), so those show too.
 function dueSoon(item){ return !!(item && item.due) && daysBetween(todayISO(), item.due) < 14; }
-// A card is "in progress" when one of its timeline bars spans today (start/end are both inclusive).
+// A card is "in progress" when one of its timeline bars spans today (start/end are both inclusive)
+// and is not ticked off as completed.
 function scheduleOverlapsToday(item){
   const today = todayISO();
-  return tlSubs(item).some(s => s.start <= today && today <= s.end);
+  return tlSubs(item).some(s => !s.completed && s.start <= today && today <= s.end);
 }
 // Needs attention: pinned, a timeline bar spanning today, or due inside two weeks. These are the
 // dashboard's cards, and they stack at the top of its rightmost column (see renderList).
@@ -2698,7 +2704,7 @@ function tlBarHtml(e, s){
   const label = s.title
     ? `<span class="tl-bar-label">${esc(s.title)}</span>`
     : `<span class="tl-bar-label untitled">${daysBetween(s.start, s.end) + 1}d</span>`;
-  return `<div class="tl-bar" data-eid="${e.id}" data-sid="${s.id}" style="left:${g.left}px;width:${g.width}px"${drag}
+  return `<div class="tl-bar${s.completed ? ' done' : ''}" data-eid="${e.id}" data-sid="${s.id}" style="left:${g.left}px;width:${g.width}px"${drag}
     onpointerenter="popIn();tlShowPop('${e.id}','${s.id}')" onpointerleave="popOut()">${grabs}${label}</div>`;
 }
 
@@ -2794,7 +2800,7 @@ function tlRowPop(ev, id){
   showCardPop(items.find(i => i.id === id), ev && (ev.currentTarget || ev.target));
 }
 
-// The timeline's bar popover: what the bar is, when it runs, and the only place to rename or
+// The timeline's bar popover: what the bar is, when it runs, and the place to complete, rename or
 // remove it.
 function tlShowPop(eid, sid){
   if (_tlDrag) return;
@@ -2802,12 +2808,11 @@ function tlShowPop(eid, sid){
   const e = items.find(i => i.id === eid);
   const s = e && tlSubs(e).find(x => x.id === sid);
   if (!bar || !s || !bar.getBoundingClientRect) return;
-  const tags = (e.tags || []).slice(0, 4).map(t => `<span class="pop-tag">#${esc(t)}</span>`).join('');
   popShow(`
       <div class="pop-t">${esc(s.title || cardSortLabel(e) || 'Untitled')}</div>
-      <div class="pop-r">${esc(tlSpanLabel(s))}</div>
-      ${tags ? `<div class="pop-tags">${tags}</div>` : ''}
+      <div class="pop-r">${esc(tlSpanLabel(s))}${readOnly && s.completed ? ' · ✓ Completed' : ''}</div>
       ${readOnly ? '' : `<div class="pop-acts">
+        <label class="pop-act pop-check"><input type="checkbox"${s.completed ? ' checked' : ''} onchange="tlSetBarCompleted('${eid}','${sid}',this.checked)">Completed</label>
         <span class="pop-act" onclick="tlRenameBar(event,'${eid}','${sid}')">Rename</span>
         <span class="pop-act del" onclick="tlRemoveBar(event,'${eid}','${sid}')">Remove</span>
       </div>`}`, bar.getBoundingClientRect());
@@ -2890,7 +2895,14 @@ function tlToggleDrawer(){
   const el = document.getElementById('tl-left');
   if (el && el.classList) el.classList.toggle('tl-min', _tlMin);
 }
-function tlScroll(){ popHide(); }   // the bar popover is anchored to the moving canvas
+// The bar popover is anchored to the moving canvas, so a scroll hides it. Except the event a render
+// causes by restoring scrollLeft: it arrives a frame later, nothing has moved, and it would close
+// the popover that tlSetBarCompleted has just put back.
+function tlScroll(){
+  const lanes = document.getElementById('tl-lanes');
+  if (lanes && _tlScrollLeft != null && Math.abs(lanes.scrollLeft - _tlScrollLeft) < 1) return;
+  popHide();
+}
 
 // --- The card panel ---------------------------------------------------------------------------
 // Clicking a task name opens THAT card beside the lanes instead of navigating away to it: the
@@ -3215,6 +3227,19 @@ async function tlSetBarTitle(eid, sid, title){
   if (s.title === title) { renderTimeline(); return; }   // nothing changed — just drop the input
   s.title = title;
   renderTimeline();
+  await saveEntryToFile(it);
+}
+// Absent means not completed, so unticking deletes the key rather than storing false.
+async function tlSetBarCompleted(eid, sid, on){
+  if (readOnly) return;
+  const it = items.find(i => i.id === eid);
+  const s = it && tlSubs(it).find(x => x.id === sid);
+  if (!s) return;
+  if (on) s.completed = true; else delete s.completed;
+  // The render hides the popover (and unpins it); put it back as it was, on the redrawn bar.
+  const pinned = _popPinned;
+  renderTimeline();
+  if (pinned) tlPinBar(eid, sid); else tlShowPop(eid, sid);
   await saveEntryToFile(it);
 }
 function tlRenameBar(e, eid, sid){

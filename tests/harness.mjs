@@ -231,7 +231,7 @@ export function load({ fetchImpl, pat = 'ghp_test', full = false, hasFSAccess = 
       get bulkMode(){ return bulkMode; },
       get tagUniverse(){ return _tagUniverse; },
       get tagEditorId(){ return _tagEditorId; },
-      digestHeads, renderGhIssuesCard, ghIssuesToggle, ghRefreshAllIssues, createSpecialCard, taggable, renderList, renderFilters, dueSoon, scheduleOverlapsToday,
+      digestHeads, renderGhIssuesCard, ghIssuesToggle, ghRefreshAllIssues, createSpecialCard, taggable, renderList, renderFilters, dueSoon, scheduleOverlapsToday, dashAttention,
       SPECIAL_CARDS, SPECIAL_IDS,
       // digestVisible became the tri-state mainView when the timeline arrived; kept here as a
       // derived view so the existing control-bar tests still speak in booleans.
@@ -244,7 +244,7 @@ export function load({ fetchImpl, pat = 'ghp_test', full = false, hasFSAccess = 
       dayFromISO, isoFromDay, todayISO, addDaysISO, daysBetween,
       tlOnTimeline, tlRows, tlSubs, tlAnchor, tlWindow, tlSeed, tlBarGeom, tlDragTarget, tlRowLayout,
       saveItem, selType,
-      renderTimeline, tlAddBar, tlRemoveBar, tlRemoveRow, tlSetBarTitle, tlSetZoom,
+      renderTimeline, tlAddBar, tlRemoveBar, tlRemoveRow, tlSetBarTitle, tlSetBarCompleted, tlPinBar, tlSetZoom,
       tlShowPop, tlRowPop, popHide, popOut, popIn, get popPinned(){ return _popPinned; },
       tlClampZoom, tlWheel, tlWindow, scheduleMd, fmtSchedDay,
       tlScroll, tlToggleDrawer,

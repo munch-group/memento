@@ -7,8 +7,8 @@
   "source": "",
   "connection": false,
   "archived": false,
-  "due": "2026-12-15",
-  "date": "2026-11-26T10:13:40.928Z",
+  "due": "",
+  "date": "2026-12-27T16:47:15.769Z",
   "synced": false,
   "_sortTag": "",
   "schedule": {
@@ -16,8 +16,8 @@
       {
         "id": "smrn9pmst86v",
         "title": "Topic?",
-        "start": "2026-12-01",
-        "end": "2026-12-01"
+        "start": "2026-12-23",
+        "end": "2026-12-23"
       }
     ]
   },

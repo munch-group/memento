@@ -1105,7 +1105,7 @@ const GH_ENTRIES_PATH = GH_KB_PATH + '/entries';
 const GH_BRANCH = 'main';
 // Shown in the sidebar. iOS caches this file hard, so without a visible stamp there is no way to
 // tell whether a device is running the build you just pushed. Bump it on every meaningful change.
-const APP_BUILD = '2026-12-27.2';
+const APP_BUILD = '2026-12-28.1';
 let _mdFailed = null;   // md() sets this when the markdown/math engines are missing or throw
 let items = [];
 // Type and Tag are multi-select facets: each chip toggles on and off on its own, and selecting
@@ -2579,10 +2579,14 @@ function tlWindow(rows){
       if (s.end > hi) hi = s.end;
     }
   }
-  // Room to roam. A little before the earliest thing, and at least a year past both today AND the
-  // last scheduled item — so you can always pan a year into the future, at every zoom. Panning is
-  // native scroll and off-screen days cost nothing to paint, so a wide window is cheap.
+  // Room to roam. Back to a year before today, or a little before the earliest thing if that is
+  // further; and at least a year past both today AND the last scheduled item — so you can always pan
+  // a year either way, at every zoom. Panning is native scroll and stays cheap however wide this is,
+  // but every zoom step rebuilds the grid for the WHOLE window, on screen or not: a year back is
+  // about 12ms zoomed in, five years about 35ms. Going much wider means drawing only visible days.
+  const yearAgo = addDaysISO(today, -365);
   lo = addDaysISO(lo, -30);
+  if (yearAgo < lo) lo = yearAgo;
   hi = addDaysISO(hi, 400);
   const fill = Math.ceil((_tlLaneW || 1000) / tlPxPerDay) + 2;
   const minDays = Math.max(60, fill);
@@ -2855,8 +2859,8 @@ function tlAfterRender(){
     if (a) _tlScrollLeft = Math.max(0, tlX(a) - 120);
     _tlFocusPending = false;
   }
-  // The window now reaches a month back and a year forward, so the far-left edge is no longer
-  // "today". Open on today (a little in from the edge) rather than a month in the past.
+  // The window reaches at least a year back and a year forward, so the far-left edge is no longer
+  // "today". Open on today (a little in from the edge) rather than a year in the past.
   if (_tlScrollLeft == null) _tlScrollLeft = Math.max(0, tlX(todayISO()) - 80);
   lanes.scrollLeft = _tlScrollLeft;
 }

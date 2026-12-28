@@ -731,6 +731,17 @@ console.log('\nZoom stays inside its rails');
   eq(api.tlPxPerDay, 3, '...or drop below the minimum (3px/day — a year across the lane)');
 }
 
+console.log('\nThe window reaches a year into the past, or further when an item is older');
+{
+  const { api } = setup();
+  const today = api.todayISO(), at = n => api.addDaysISO(today, n);
+  const loFor = start => api.tlWindow([{ id: 'x', schedule: sched(bar('s', start, start)) }]).lo;
+  eq(api.tlWindow([]).lo, at(-365), 'nothing scheduled: a year before today');
+  eq(loFor(at(20)), at(-365), 'a future bar does not shorten it');
+  eq(loFor(at(-300)), at(-365), 'nor does a bar inside the past year');
+  eq(loFor(at(-500)), at(-530), 'an older bar moves it to 30 days before that bar, not a further year');
+}
+
 console.log('\nZooming out to a quarter and a year');
 {
   const { api } = setup([note('a', 'Paper', { schedule: sched(bar('s1', '2026-07-14', '2026-07-20')) })]);

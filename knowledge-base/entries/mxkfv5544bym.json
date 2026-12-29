@@ -13,5 +13,15 @@
   "due": "2027-01-05",
   "date": "2026-12-12T13:18:06.054Z",
   "synced": false,
-  "_sortTag": ""
+  "_sortTag": "Funding",
+  "schedule": {
+    "subtasks": [
+      {
+        "id": "smy7j1tug3pb",
+        "title": "Consider expression of interest",
+        "start": "2026-12-31",
+        "end": "2027-01-01"
+      }
+    ]
+  }
 }

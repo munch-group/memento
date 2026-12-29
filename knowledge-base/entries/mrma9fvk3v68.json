@@ -19,19 +19,25 @@
         "id": "smrn7nqex4ex",
         "title": "Refactoring",
         "start": "2026-11-01",
-        "end": "2027-01-12"
+        "end": "2027-02-14"
       },
       {
         "id": "smrn7pzrhuly",
         "title": "Applied prob. paper",
-        "start": "2027-01-13",
-        "end": "2027-02-02"
+        "start": "2027-03-08",
+        "end": "2027-03-28"
       },
       {
         "id": "smrn7qknpc1y",
         "title": "Selection paper",
-        "start": "2027-02-03",
-        "end": "2027-02-23"
+        "start": "2027-03-29",
+        "end": "2027-04-18"
+      },
+      {
+        "id": "smy7j5kr90fr",
+        "title": "Release v1.0",
+        "start": "2027-02-16",
+        "end": "2027-02-24"
       }
     ]
   },

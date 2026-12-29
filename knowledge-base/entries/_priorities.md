@@ -1,8 +1,11 @@
 ## Today
-- Email / Slack
-- Claude on how to organize work/folders for baboon project
+- Email
+- Shannon's paper
+- Erik's paper
+- Imanol
 
 ## Holydays
+- Email / Slack
 - Write homepage posts about software and publications
 - Shannon's papers  [[mui1eaefsta4|Shannon plan]]
 - Plan/tidy in Memento
@@ -25,6 +28,7 @@
 - Poster for Edinburgh: https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xfDPY9phsUucNzrA_Ox75GDRgK0TwK9PiTlrHMw25VtUOUxFQjZLSjVGTUg5TjJXSjNBWU1FUTFUQiQlQCN0PWcu
 
 ## Month
+- Revive tspaint
 - Finish Phasic refactor [[mrma9fvk3v68|Phasic plan]]
 - Baboon LAI, selection, ILS
 - Paper on phasic 1.0

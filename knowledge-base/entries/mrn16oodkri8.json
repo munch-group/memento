@@ -20,56 +20,38 @@
       {
         "id": "smurzu4cpn1l",
         "title": "TTLL10 LoF",
-        "start": "2027-02-15",
-        "end": "2027-02-21"
+        "start": "2027-02-27",
+        "end": "2027-03-05"
       },
       {
         "id": "smus2e6i3mzi",
         "title": "Call variants",
-        "start": "2026-12-24",
-        "end": "2027-01-06"
+        "start": "2027-01-04",
+        "end": "2027-01-17"
       },
       {
         "id": "smus2egmbznx",
-        "title": "RFmix workflow",
-        "start": "2027-01-07",
-        "end": "2027-01-11"
-      },
-      {
-        "id": "smus2eoxq2rs",
-        "title": "iTrails workflow",
-        "start": "2027-01-12",
-        "end": "2027-01-16"
-      },
-      {
-        "id": "smus2f82j609",
-        "title": "tsinfer/tsdate workflow",
-        "start": "2027-01-17",
-        "end": "2027-01-21"
-      },
-      {
-        "id": "smus2fqy1c3r",
-        "title": "Relate workflow",
-        "start": "2027-01-22",
-        "end": "2027-01-26"
+        "title": "Tool workflows",
+        "start": "2026-12-23",
+        "end": "2027-01-01"
       },
       {
         "id": "smv7t7vtw5ov",
         "title": "PRDM9 admixture",
-        "start": "2027-02-22",
-        "end": "2027-02-28"
+        "start": "2027-03-06",
+        "end": "2027-03-12"
       },
       {
         "id": "smvqjqrfac55",
         "title": "Ghostbuster workflow",
-        "start": "2027-01-27",
-        "end": "2027-01-31"
+        "start": "2027-02-08",
+        "end": "2027-02-12"
       },
       {
         "id": "smvqjs4wnzci",
         "title": "Run workflows",
-        "start": "2027-02-01",
-        "end": "2027-02-14"
+        "start": "2027-02-13",
+        "end": "2027-02-26"
       }
     ]
   },
